@@ -1,15 +1,15 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-11-28T05:32:36.658Z",
-  "generatedAtKst": "2026-11-28T14:32:36.658+09:00",
+  "generatedAt": "2026-11-28T18:56:51.737Z",
+  "generatedAtKst": "2026-11-29T03:56:51.737+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
   "trackerVersion": "1.0.4",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-11-28T05:32:28.232Z",
-      "updatedAtKst": "2026-11-28T14:32:28.232+09:00",
+      "updatedAt": "2026-11-28T18:56:43.623Z",
+      "updatedAtKst": "2026-11-29T03:56:43.623+09:00",
       "modelCount": 13,
       "vehicleCount": 17,
       "vehicles": [
@@ -171,7 +171,7 @@
               "qty": 1
             },
             {
-              "stars": 1,
+              "stars": 3,
               "qty": 1
             }
           ],
@@ -199,8 +199,8 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-11-28T05:32:30.087Z",
-      "updatedAtKst": "2026-11-28T14:32:30.087+09:00",
+      "updatedAt": "2026-11-28T18:56:45.392Z",
+      "updatedAtKst": "2026-11-29T03:56:45.392+09:00",
       "modelCount": 16,
       "vehicleCount": 20,
       "vehicles": [
@@ -421,8 +421,8 @@
     },
     {
       "user": "피콜로",
-      "updatedAt": "2026-11-28T05:32:31.830Z",
-      "updatedAtKst": "2026-11-28T14:32:31.830+09:00",
+      "updatedAt": "2026-11-28T18:56:47.176Z",
+      "updatedAtKst": "2026-11-29T03:56:47.176+09:00",
       "modelCount": 20,
       "vehicleCount": 24,
       "vehicles": [
@@ -678,8 +678,8 @@
     },
     {
       "user": "ㅇ샘",
-      "updatedAt": "2026-11-28T05:32:33.319Z",
-      "updatedAtKst": "2026-11-28T14:32:33.319+09:00",
+      "updatedAt": "2026-11-28T18:56:48.557Z",
+      "updatedAtKst": "2026-11-29T03:56:48.557+09:00",
       "modelCount": 13,
       "vehicleCount": 13,
       "vehicles": [
@@ -838,8 +838,8 @@
     },
     {
       "user": "영감",
-      "updatedAt": "2026-11-28T05:32:34.820Z",
-      "updatedAtKst": "2026-11-28T14:32:34.820+09:00",
+      "updatedAt": "2026-11-28T18:56:49.988Z",
+      "updatedAtKst": "2026-11-29T03:56:49.988+09:00",
       "modelCount": 9,
       "vehicleCount": 13,
       "vehicles": [
@@ -978,10 +978,10 @@
     },
     {
       "user": "톩끼",
-      "updatedAt": "2026-11-28T05:32:36.302Z",
-      "updatedAtKst": "2026-11-28T14:32:36.302+09:00",
-      "modelCount": 11,
-      "vehicleCount": 11,
+      "updatedAt": "2026-11-28T18:56:51.379Z",
+      "updatedAtKst": "2026-11-29T03:56:51.379+09:00",
+      "modelCount": 10,
+      "vehicleCount": 10,
       "vehicles": [
         {
           "grade": "SSR",
@@ -1060,17 +1060,6 @@
           "ersEvidence": [
             "ERS +76%"
           ]
-        },
-        {
-          "grade": "R",
-          "model": "대우 티코",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
         },
         {
           "grade": "R",
