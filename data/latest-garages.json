@@ -1,15 +1,15 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-11-28T18:56:51.737Z",
-  "generatedAtKst": "2026-11-29T03:56:51.737+09:00",
+  "generatedAt": "2026-11-29T06:19:29.145Z",
+  "generatedAtKst": "2026-11-29T15:19:29.145+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
   "trackerVersion": "1.0.4",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-11-28T18:56:43.623Z",
-      "updatedAtKst": "2026-11-29T03:56:43.623+09:00",
+      "updatedAt": "2026-11-29T06:19:20.850Z",
+      "updatedAtKst": "2026-11-29T15:19:20.850+09:00",
       "modelCount": 13,
       "vehicleCount": 17,
       "vehicles": [
@@ -199,8 +199,8 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-11-28T18:56:45.392Z",
-      "updatedAtKst": "2026-11-29T03:56:45.392+09:00",
+      "updatedAt": "2026-11-29T06:19:22.740Z",
+      "updatedAtKst": "2026-11-29T15:19:22.740+09:00",
       "modelCount": 16,
       "vehicleCount": 20,
       "vehicles": [
@@ -421,8 +421,8 @@
     },
     {
       "user": "피콜로",
-      "updatedAt": "2026-11-28T18:56:47.176Z",
-      "updatedAtKst": "2026-11-29T03:56:47.176+09:00",
+      "updatedAt": "2026-11-29T06:19:24.491Z",
+      "updatedAtKst": "2026-11-29T15:19:24.491+09:00",
       "modelCount": 20,
       "vehicleCount": 24,
       "vehicles": [
@@ -678,8 +678,8 @@
     },
     {
       "user": "ㅇ샘",
-      "updatedAt": "2026-11-28T18:56:48.557Z",
-      "updatedAtKst": "2026-11-29T03:56:48.557+09:00",
+      "updatedAt": "2026-11-29T06:19:25.913Z",
+      "updatedAtKst": "2026-11-29T15:19:25.913+09:00",
       "modelCount": 13,
       "vehicleCount": 13,
       "vehicles": [
@@ -838,8 +838,8 @@
     },
     {
       "user": "영감",
-      "updatedAt": "2026-11-28T18:56:49.988Z",
-      "updatedAtKst": "2026-11-29T03:56:49.988+09:00",
+      "updatedAt": "2026-11-29T06:19:27.371Z",
+      "updatedAtKst": "2026-11-29T15:19:27.371+09:00",
       "modelCount": 9,
       "vehicleCount": 13,
       "vehicles": [
@@ -978,10 +978,10 @@
     },
     {
       "user": "톩끼",
-      "updatedAt": "2026-11-28T18:56:51.379Z",
-      "updatedAtKst": "2026-11-29T03:56:51.379+09:00",
-      "modelCount": 10,
-      "vehicleCount": 10,
+      "updatedAt": "2026-11-29T06:19:28.787Z",
+      "updatedAtKst": "2026-11-29T15:19:28.787+09:00",
+      "modelCount": 9,
+      "vehicleCount": 9,
       "vehicles": [
         {
           "grade": "SSR",
@@ -1019,17 +1019,6 @@
           "ersEvidence": [
             "ERS +57%"
           ]
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 콜로라도",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
         },
         {
           "grade": "S",
