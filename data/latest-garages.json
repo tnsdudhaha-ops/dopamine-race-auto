@@ -1,17 +1,17 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-12-01T00:16:08.693Z",
-  "generatedAtKst": "2026-12-01T09:16:08.693+09:00",
+  "generatedAt": "2026-12-01T01:21:12.372Z",
+  "generatedAtKst": "2026-12-01T10:21:12.372+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
   "trackerVersion": "1.0.4",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-12-01T00:15:58.834Z",
-      "updatedAtKst": "2026-12-01T09:15:58.834+09:00",
-      "modelCount": 17,
-      "vehicleCount": 21,
+      "updatedAt": "2026-12-01T01:21:03.686Z",
+      "updatedAtKst": "2026-12-01T10:21:03.686+09:00",
+      "modelCount": 15,
+      "vehicleCount": 18,
       "vehicles": [
         {
           "grade": "SSR",
@@ -27,17 +27,6 @@
         {
           "grade": "SSR",
           "model": "제네시스 마그마 GT",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "아우디 RS6 아반트",
           "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
@@ -117,18 +106,9 @@
         {
           "grade": "S",
           "model": "쉐보레 말리부",
-          "maxStars": 3,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            }
-          ],
+          "maxStars": 4,
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -148,13 +128,17 @@
         {
           "grade": "S",
           "model": "현대 쏘나타",
-          "maxStars": 4,
+          "maxStars": 5,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
+          "star5Count": 1,
+          "ersBonuses": [
+            60
+          ],
+          "ersStatus": "collected",
+          "ersEvidence": [
+            "ERS +60%"
+          ]
         },
         {
           "grade": "S",
@@ -231,17 +215,6 @@
         },
         {
           "grade": "R",
-          "model": "두산 굴삭기",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
           "model": "현대 캐스퍼",
           "maxStars": 1,
           "quantity": 1,
@@ -255,15 +228,26 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-12-01T00:16:00.933Z",
-      "updatedAtKst": "2026-12-01T09:16:00.933+09:00",
-      "modelCount": 20,
-      "vehicleCount": 29,
+      "updatedAt": "2026-12-01T01:21:05.316Z",
+      "updatedAtKst": "2026-12-01T10:21:05.316+09:00",
+      "modelCount": 22,
+      "vehicleCount": 33,
       "vehicles": [
         {
           "grade": "SSR",
           "model": "닛산 GT-R R35",
           "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SSR",
+          "model": "볼보 P1800",
+          "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -294,9 +278,9 @@
           "ersEvidence": []
         },
         {
-          "grade": "SR",
-          "model": "벤츠 G바겐",
-          "maxStars": 2,
+          "grade": "SSR",
+          "model": "페라리 루체",
+          "maxStars": 3,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -369,6 +353,17 @@
           "ersEvidence": [
             "ERS +86%"
           ]
+        },
+        {
+          "grade": "S",
+          "model": "볼보 XC40",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
         },
         {
           "grade": "S",
@@ -447,9 +442,13 @@
         {
           "grade": "R",
           "model": "기아 레이 EV",
-          "maxStars": 1,
-          "quantity": 2,
+          "maxStars": 2,
+          "quantity": 3,
           "starBreakdown": [
+            {
+              "stars": 2,
+              "qty": 1
+            },
             {
               "stars": 1,
               "qty": 2
@@ -484,17 +483,8 @@
           "grade": "R",
           "model": "두산 굴삭기",
           "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 1,
           "ersBonuses": [
             null
@@ -506,7 +496,7 @@
           "grade": "R",
           "model": "스파크 ×1대",
           "maxStars": 5,
-          "quantity": 3,
+          "quantity": 4,
           "starBreakdown": [
             {
               "stars": 5,
@@ -518,7 +508,7 @@
             },
             {
               "stars": 1,
-              "qty": 1
+              "qty": 2
             }
           ],
           "star5Count": 1,
@@ -534,8 +524,13 @@
           "grade": "R",
           "model": "현대 캐스퍼",
           "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -565,22 +560,11 @@
     },
     {
       "user": "피콜로",
-      "updatedAt": "2026-12-01T00:16:02.915Z",
-      "updatedAtKst": "2026-12-01T09:16:02.915+09:00",
-      "modelCount": 23,
-      "vehicleCount": 32,
+      "updatedAt": "2026-12-01T01:21:07.091Z",
+      "updatedAtKst": "2026-12-01T10:21:07.091+09:00",
+      "modelCount": 21,
+      "vehicleCount": 30,
       "vehicles": [
-        {
-          "grade": "SSR",
-          "model": "테슬라 로드스터",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
         {
           "grade": "SSR",
           "model": "페라리 458 이탈리아",
@@ -607,11 +591,11 @@
           "grade": "SR",
           "model": "아우디 RS6 아반트",
           "maxStars": 1,
-          "quantity": 2,
+          "quantity": 3,
           "starBreakdown": [
             {
               "stars": 1,
-              "qty": 2
+              "qty": 3
             }
           ],
           "star5Count": 0,
@@ -692,13 +676,8 @@
           "grade": "S",
           "model": "쉐보레 말리부",
           "maxStars": 1,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -748,17 +727,6 @@
               "qty": 2
             }
           ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "현대 쏘나타",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -825,12 +793,14 @@
         {
           "grade": "R",
           "model": "두산 굴삭기",
-          "maxStars": 2,
+          "maxStars": 5,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
+          "star5Count": 1,
+          "ersBonuses": [
+            null
+          ],
+          "ersStatus": "not-visible",
           "ersEvidence": []
         },
         {
@@ -892,8 +862,8 @@
     },
     {
       "user": "ㅇ샘",
-      "updatedAt": "2026-12-01T00:16:04.689Z",
-      "updatedAtKst": "2026-12-01T09:16:04.689+09:00",
+      "updatedAt": "2026-12-01T01:21:08.748Z",
+      "updatedAtKst": "2026-12-01T10:21:08.748+09:00",
       "modelCount": 19,
       "vehicleCount": 24,
       "vehicles": [
@@ -1158,10 +1128,10 @@
     },
     {
       "user": "영감",
-      "updatedAt": "2026-12-01T00:16:06.687Z",
-      "updatedAtKst": "2026-12-01T09:16:06.687+09:00",
-      "modelCount": 17,
-      "vehicleCount": 25,
+      "updatedAt": "2026-12-01T01:21:10.347Z",
+      "updatedAtKst": "2026-12-01T10:21:10.347+09:00",
+      "modelCount": 16,
+      "vehicleCount": 24,
       "vehicles": [
         {
           "grade": "SSR",
@@ -1178,17 +1148,6 @@
           "grade": "SSR",
           "model": "포르쉐 911",
           "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "쉐보레 콜벳",
-          "maxStars": 3,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -1417,10 +1376,10 @@
     },
     {
       "user": "톩끼",
-      "updatedAt": "2026-12-01T00:16:08.338Z",
-      "updatedAtKst": "2026-12-01T09:16:08.338+09:00",
-      "modelCount": 16,
-      "vehicleCount": 23,
+      "updatedAt": "2026-12-01T01:21:12.018Z",
+      "updatedAtKst": "2026-12-01T10:21:12.018+09:00",
+      "modelCount": 15,
+      "vehicleCount": 21,
       "vehicles": [
         {
           "grade": "SSR",
@@ -1447,7 +1406,7 @@
         {
           "grade": "SR",
           "model": "쉐보레 콜벳",
-          "maxStars": 2,
+          "maxStars": 4,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -1538,17 +1497,6 @@
         },
         {
           "grade": "S",
-          "model": "현대 싼타페",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
           "model": "현대 아이오닉 5",
           "maxStars": 1,
           "quantity": 1,
@@ -1597,17 +1545,8 @@
           "grade": "R",
           "model": "두산 굴삭기",
           "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            }
-          ],
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 1,
           "ersBonuses": [
             null
