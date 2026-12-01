@@ -1,17 +1,17 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-12-01T01:21:12.372Z",
-  "generatedAtKst": "2026-12-01T10:21:12.372+09:00",
+  "generatedAt": "2026-12-01T14:43:05.820Z",
+  "generatedAtKst": "2026-12-01T23:43:05.820+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
   "trackerVersion": "1.0.4",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-12-01T01:21:03.686Z",
-      "updatedAtKst": "2026-12-01T10:21:03.686+09:00",
-      "modelCount": 15,
-      "vehicleCount": 18,
+      "updatedAt": "2026-12-01T14:42:56.502Z",
+      "updatedAtKst": "2026-12-01T23:42:56.502+09:00",
+      "modelCount": 16,
+      "vehicleCount": 19,
       "vehicles": [
         {
           "grade": "SSR",
@@ -215,6 +215,17 @@
         },
         {
           "grade": "R",
+          "model": "두산 굴삭기",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
           "model": "현대 캐스퍼",
           "maxStars": 1,
           "quantity": 1,
@@ -228,10 +239,10 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-12-01T01:21:05.316Z",
-      "updatedAtKst": "2026-12-01T10:21:05.316+09:00",
-      "modelCount": 22,
-      "vehicleCount": 33,
+      "updatedAt": "2026-12-01T14:42:58.265Z",
+      "updatedAtKst": "2026-12-01T23:42:58.265+09:00",
+      "modelCount": 21,
+      "vehicleCount": 32,
       "vehicles": [
         {
           "grade": "SSR",
@@ -258,7 +269,7 @@
         {
           "grade": "SSR",
           "model": "아우디 R8",
-          "maxStars": 3,
+          "maxStars": 4,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -269,18 +280,7 @@
         {
           "grade": "SSR",
           "model": "페라리 458 이탈리아",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "페라리 루체",
-          "maxStars": 3,
+          "maxStars": 4,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -560,10 +560,10 @@
     },
     {
       "user": "피콜로",
-      "updatedAt": "2026-12-01T01:21:07.091Z",
-      "updatedAtKst": "2026-12-01T10:21:07.091+09:00",
+      "updatedAt": "2026-12-01T14:43:00.013Z",
+      "updatedAtKst": "2026-12-01T23:43:00.013+09:00",
       "modelCount": 21,
-      "vehicleCount": 30,
+      "vehicleCount": 31,
       "vehicles": [
         {
           "grade": "SSR",
@@ -580,8 +580,17 @@
           "grade": "SR",
           "model": "벤츠 G바겐",
           "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 4,
+              "qty": 1
+            },
+            {
+              "stars": 2,
+              "qty": 1
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -862,26 +871,15 @@
     },
     {
       "user": "ㅇ샘",
-      "updatedAt": "2026-12-01T01:21:08.748Z",
-      "updatedAtKst": "2026-12-01T10:21:08.748+09:00",
-      "modelCount": 19,
-      "vehicleCount": 24,
+      "updatedAt": "2026-12-01T14:43:02.056Z",
+      "updatedAtKst": "2026-12-01T23:43:02.056+09:00",
+      "modelCount": 18,
+      "vehicleCount": 23,
       "vehicles": [
         {
           "grade": "SSR",
-          "model": "아우디 R8",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "페라리 458 이탈리아",
-          "maxStars": 1,
+          "model": "페라리 루체",
+          "maxStars": 3,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -1128,8 +1126,8 @@
     },
     {
       "user": "영감",
-      "updatedAt": "2026-12-01T01:21:10.347Z",
-      "updatedAtKst": "2026-12-01T10:21:10.347+09:00",
+      "updatedAt": "2026-12-01T14:43:03.859Z",
+      "updatedAtKst": "2026-12-01T23:43:03.859+09:00",
       "modelCount": 16,
       "vehicleCount": 24,
       "vehicles": [
@@ -1376,10 +1374,10 @@
     },
     {
       "user": "톩끼",
-      "updatedAt": "2026-12-01T01:21:12.018Z",
-      "updatedAtKst": "2026-12-01T10:21:12.018+09:00",
+      "updatedAt": "2026-12-01T14:43:05.466Z",
+      "updatedAtKst": "2026-12-01T23:43:05.466+09:00",
       "modelCount": 15,
-      "vehicleCount": 21,
+      "vehicleCount": 22,
       "vehicles": [
         {
           "grade": "SSR",
@@ -1418,8 +1416,13 @@
           "grade": "SR",
           "model": "캐터필러 불도저",
           "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 2,
+              "qty": 2
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
