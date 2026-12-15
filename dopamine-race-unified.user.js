@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         도파민 레이스 통합 컨트롤
 // @namespace    dopamine-race-unified
-// @version      1.1.0
+// @version      1.1.1
 // @description  고정 GitHub 부트스트랩: 게임 접속마다 최신 AUTO·차고·통합 UI 직접 로딩 (Release 3.0 유지)
 // @match        https://luck-game-hjh.jihwan1010.chatgpt.site/*
+// @match        https://dopamine-race-server2.jihwan1010.chatgpt.site/*
 // @updateURL    https://raw.githubusercontent.com/tnsdudhaha-ops/dopamine-race-auto/main/dopamine-race-unified.user.js
 // @downloadURL  https://raw.githubusercontent.com/tnsdudhaha-ops/dopamine-race-auto/main/dopamine-race-unified.user.js
 // @grant        GM_xmlhttpRequest
@@ -110,6 +111,11 @@ async function main(){
     const sources=await Promise.all(PARTS.map(p=>get(
       'https://raw.githubusercontent.com/'+repo+'/'+head.sha+'/'+p.path+'?p='+Date.now()
     )));
+    if(page.location.hostname==='dopamine-race-server2.jihwan1010.chatgpt.site'){
+      const compiled=validate({commit:head.sha,sources});
+      if(!document.getElementById('dft-root'))compiled[1](page,document,page.localStorage,GM_xmlhttpRequest,GM_getValue,GM_setValue,page);
+      state.loading=false;status('차고 추적기 로드 완료');return;
+    }
     run({commit:head.sha,sources},false);
   }catch(error){
     if(state.partiallyStarted){
