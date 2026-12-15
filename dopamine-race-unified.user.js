@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         도파민 레이스 통합 컨트롤
 // @namespace    dopamine-race-unified
-// @version      1.1.1
+// @version      1.1.2
 // @description  고정 GitHub 부트스트랩: 게임 접속마다 최신 AUTO·차고·통합 UI 직접 로딩 (Release 3.0 유지)
 // @match        https://luck-game-hjh.jihwan1010.chatgpt.site/*
 // @match        https://dopamine-race-server2.jihwan1010.chatgpt.site/*
@@ -103,6 +103,18 @@ function run(bundle,fromCache){
     false,fromCache);
 }
 async function main(){
+  if(page.location.hostname==='dopamine-race-server2.jihwan1010.chatgpt.site'){
+    status('차량 추적기 로딩 중…',false,true);
+    try{
+      const source=await get('https://raw.githubusercontent.com/'+repo+'/main/dopamine-fleet-tracker.runtime.js?_='+Date.now());
+      if(!source.includes('Dopamine Fleet Tracker runtime'))throw new Error('추적기 형식 오류');
+      page.__duMode=false;
+      new Function('window','document','localStorage','GM_xmlhttpRequest','GM_getValue','GM_setValue','unsafeWindow',source)(page,document,page.localStorage,GM_xmlhttpRequest,GM_getValue,GM_setValue,page);
+      if(!document.getElementById('dft-root'))throw new Error('추적기 패널 생성 실패');
+      state.loading=false;status('차량 추적기 로드 완료');
+    }catch(e){state.loading=false;status('차량 추적기 오류: '+String(e?.message||e),true,true);}
+    return;
+  }
   status('GitHub 최신 AUTO · 차고 · 통합 UI 확인 중…',false,true);
   try{
     const api='https://api.github.com/repos/'+repo+'/commits/main?_='+Date.now();
