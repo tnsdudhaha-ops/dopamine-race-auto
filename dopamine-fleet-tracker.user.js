@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         도파민레이스 차량 추적기
 // @namespace    local.dopamine.fleet
-// @version      2.1.0
+// @version      2.1.1
 // @description  Bootstrap: 게임 페이지를 열 때마다 GitHub 최신 차량 추적기 실행
-// @match        https://luck-game-hjh.jihwan1010.chatgpt.site/*
+// @match        https://dopamine-race-server2.jihwan1010.chatgpt.site/*
 // @updateURL    https://raw.githubusercontent.com/tnsdudhaha-ops/dopamine-race-auto/main/dopamine-fleet-tracker.user.js
 // @downloadURL  https://raw.githubusercontent.com/tnsdudhaha-ops/dopamine-race-auto/main/dopamine-fleet-tracker.user.js
 // @connect      api.github.com
