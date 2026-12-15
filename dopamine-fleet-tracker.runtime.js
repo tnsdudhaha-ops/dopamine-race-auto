@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.4';
+  const VERSION = '1.0.5';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -463,6 +463,12 @@
     note(msg);return lastRefresh;
   }
   async function refreshAllGarages() {
+    const garageUrl='https://dopamine-race-server2.jihwan1010.chatgpt.site/?view=shop';
+    if(window.location.origin!==new URL(garageUrl).origin){
+      window.open(garageUrl,'_blank','noopener');
+      note('새 서버 상점에서 차량 추적기의 차고 갱신을 실행하세요.');
+      return {ok:false,stage:'redirect',message:'새 서버 상점으로 이동'};
+    }
     if(fleetRefreshing||collecting)return {ok:false,stage:'busy',message:'이미 수집 중'};
     if(!ensureGhToken())return done('failed','auth','GitHub 업로드 토큰이 없어 갱신하지 않았습니다');
     pendingQuotaSave=false;
