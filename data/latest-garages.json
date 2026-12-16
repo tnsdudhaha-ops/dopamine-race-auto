@@ -1,32 +1,21 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-12-03T23:47:36.791Z",
-  "generatedAtKst": "2026-12-04T08:47:36.791+09:00",
+  "generatedAt": "2026-12-16T00:15:37.208Z",
+  "generatedAtKst": "2026-12-16T09:15:37.208+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
-  "trackerVersion": "1.0.4",
+  "trackerVersion": "1.0.6",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-12-03T23:47:28.301Z",
-      "updatedAtKst": "2026-12-04T08:47:28.301+09:00",
-      "modelCount": 16,
-      "vehicleCount": 21,
+      "updatedAt": "2026-12-16T00:15:31.249Z",
+      "updatedAtKst": "2026-12-16T09:15:31.249+09:00",
+      "modelCount": 6,
+      "vehicleCount": 6,
       "vehicles": [
         {
           "grade": "SSR",
-          "model": "벤츠 AMG GT R",
-          "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "제네시스 마그마 GT",
+          "model": "닛산 GT-R R35",
           "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
@@ -38,34 +27,7 @@
         {
           "grade": "SR",
           "model": "캐터필러 불도저",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "포드 머스탱 GT",
           "maxStars": 1,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "현대 아이오닉 6 N",
-          "maxStars": 3,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -75,34 +37,10 @@
         },
         {
           "grade": "SR",
-          "model": "BMW M3",
-          "maxStars": 5,
+          "model": "포르쉐 718",
+          "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            68
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +68%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "볼보 XC40",
-          "maxStars": 3,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            }
-          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -110,22 +48,7 @@
         },
         {
           "grade": "S",
-          "model": "쉐보레 말리부",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            49
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +49%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "현대 싼타페",
+          "model": "쉐보레 콜로라도",
           "maxStars": 2,
           "quantity": 1,
           "starBreakdown": [],
@@ -135,102 +58,11 @@
           "ersEvidence": []
         },
         {
-          "grade": "S",
-          "model": "현대 쏘나타",
-          "maxStars": 5,
+          "grade": "R",
+          "model": "대우 티코",
+          "maxStars": 2,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            60
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +60%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "현대 아이오닉 5",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            90
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +90%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "기아 레이 EV",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            46
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +46%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "대우 다마스",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            40
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +40%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "×1대 ×1대",
-          "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 2
-            }
-          ],
-          "star5Count": 2,
-          "ersBonuses": [
-            32,
-            31
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +32%",
-            "ERS +31%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "두산 굴삭기",
-          "maxStars": 3,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -238,15 +70,10 @@
         },
         {
           "grade": "R",
-          "model": "현대 캐스퍼",
+          "model": "쉐보레 스파크",
           "maxStars": 1,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -256,1157 +83,11 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-12-03T23:47:29.968Z",
-      "updatedAtKst": "2026-12-04T08:47:29.968+09:00",
-      "modelCount": 20,
-      "vehicleCount": 32,
+      "updatedAt": "2026-12-16T00:15:32.617Z",
+      "updatedAtKst": "2026-12-16T09:15:32.617+09:00",
+      "modelCount": 8,
+      "vehicleCount": 10,
       "vehicles": [
-        {
-          "grade": "SSR",
-          "model": "닛산 GT-R R35",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "아우디 R8",
-          "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "페라리 458 이탈리아",
-          "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "아우디 RS6 아반트",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "포르쉐 718",
-          "maxStars": 3,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 2
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "현대 아이오닉 6 N",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "스팅어 ×1대",
-          "maxStars": 5,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            86
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +86%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 말리부",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 콜로라도",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "제네시스 G70",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            68
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +68%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "GR86 ×1대",
-          "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            79
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +79%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "현대 싼타페",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "현대 쏘나타",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "현대 아반떼 N",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            50
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +50%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "레이 EV ×1대",
-          "maxStars": 5,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            13
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +13%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "대우 티코",
-          "maxStars": 3,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "두산 굴삭기",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            null
-          ],
-          "ersStatus": "not-visible",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "스파크 ×1대",
-          "maxStars": 5,
-          "quantity": 4,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            61
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +61%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "현대 캐스퍼",
-          "maxStars": 1,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "현대 포터",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        }
-      ]
-    },
-    {
-      "user": "피콜로",
-      "updatedAt": "2026-12-03T23:47:31.760Z",
-      "updatedAtKst": "2026-12-04T08:47:31.760+09:00",
-      "modelCount": 23,
-      "vehicleCount": 34,
-      "vehicles": [
-        {
-          "grade": "SSR",
-          "model": "볼보 P1800",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "벤츠 G바겐",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            18
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +18%"
-          ]
-        },
-        {
-          "grade": "SR",
-          "model": "아우디 RS6 아반트",
-          "maxStars": 1,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 3
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "테슬라 사이버트럭",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "포르쉐 718",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "현대 아이오닉 6 N",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "BMW M3",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "기아 스팅어",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "볼보 XC40",
-          "maxStars": 1,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 3
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 말리부",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 콜로라도",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "제네시스 G70",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "토요타 GR86",
-          "maxStars": 2,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 2
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "현대 싼타페",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            99
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +99%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "현대 아반떼 N",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "현대 아이오닉 5",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "기아 레이 EV",
-          "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "대우 다마스",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "대우 티코",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 2
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "두산 굴삭기",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            null
-          ],
-          "ersStatus": "not-visible",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "쉐보레 스파크",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "캐스퍼 ×1대",
-          "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            67
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +67%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "현대 포터",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        }
-      ]
-    },
-    {
-      "user": "ㅇ샘",
-      "updatedAt": "2026-12-03T23:47:33.219Z",
-      "updatedAtKst": "2026-12-04T08:47:33.219+09:00",
-      "modelCount": 15,
-      "vehicleCount": 16,
-      "vehicles": [
-        {
-          "grade": "SSR",
-          "model": "페라리 루체",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            58
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +58%"
-          ]
-        },
-        {
-          "grade": "SR",
-          "model": "아우디 RS6 아반트",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "캐터필러 불도저",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "테슬라 사이버트럭",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "포르쉐 718",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "현대 아이오닉 6 N",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "BMW M3",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "기아 스팅어",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            77
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +77%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 콜로라도",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "제네시스 G70",
-          "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "토요타 GR86",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            55
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +55%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "기아 레이 EV",
-          "maxStars": 4,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 4,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "대우 티코",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "현대 캐스퍼",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "현대 포터",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        }
-      ]
-    },
-    {
-      "user": "영감",
-      "updatedAt": "2026-12-03T23:47:34.739Z",
-      "updatedAtKst": "2026-12-04T08:47:34.739+09:00",
-      "modelCount": 14,
-      "vehicleCount": 27,
-      "vehicles": [
-        {
-          "grade": "SSR",
-          "model": "닛산 GT-R R35",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "포르쉐 911",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SR",
-          "model": "BMW M4",
-          "maxStars": 4,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 말리부",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            42
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +42%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "현대 싼타페",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            88
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +88%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "아반떼 N ×1대",
-          "maxStars": 5,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            29
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +29%"
-          ]
-        },
-        {
-          "grade": "S",
-          "model": "현대 아이오닉 5",
-          "maxStars": 3,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "기아 레이 EV",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "다마스 ×1대",
-          "maxStars": 5,
-          "quantity": 4,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 2
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            23
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +23%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "대우 티코",
-          "maxStars": 3,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 2
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "두산 굴삭기",
-          "maxStars": 5,
-          "quantity": 4,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            null
-          ],
-          "ersStatus": "not-visible",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
-          "model": "쉐보레 스파크",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            75
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +75%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "캐스퍼 ×1대",
-          "maxStars": 5,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            61
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +61%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "현대 포터",
-          "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 1,
-          "ersBonuses": [
-            12
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +12%"
-          ]
-        }
-      ]
-    },
-    {
-      "user": "톩끼",
-      "updatedAt": "2026-12-03T23:47:36.436Z",
-      "updatedAtKst": "2026-12-04T08:47:36.436+09:00",
-      "modelCount": 16,
-      "vehicleCount": 29,
-      "vehicles": [
-        {
-          "grade": "SSR",
-          "model": "제네시스 마그마 GT",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "SSR",
-          "model": "테슬라 로드스터",
-          "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
         {
           "grade": "SR",
           "model": "쉐보레 콜벳",
@@ -1419,16 +100,303 @@
           "ersEvidence": []
         },
         {
-          "grade": "SR",
-          "model": "캐터필러 불도저",
-          "maxStars": 2,
+          "grade": "S",
+          "model": "제네시스 G70",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "S",
+          "model": "현대 싼타페",
+          "maxStars": 3,
           "quantity": 2,
           "starBreakdown": [
             {
-              "stars": 2,
+              "stars": 3,
+              "qty": 1
+            },
+            {
+              "stars": 1,
+              "qty": 1
+            }
+          ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "기아 레이 EV",
+          "maxStars": 1,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
               "qty": 2
             }
           ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "대우 티코",
+          "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "두산 굴삭기",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 캐스퍼",
+          "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 포터",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        }
+      ]
+    },
+    {
+      "user": "피콜로",
+      "updatedAt": "2026-12-16T00:15:34.770Z",
+      "updatedAtKst": "2026-12-16T09:15:34.770+09:00",
+      "modelCount": 10,
+      "vehicleCount": 14,
+      "vehicles": [
+        {
+          "grade": "SR",
+          "model": "벤츠 G바겐",
+          "maxStars": 1,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
+          ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "캐터필러 불도저",
+          "maxStars": 1,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
+          ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "토요타 수프라",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "현대 아이오닉 6 N",
+          "maxStars": 3,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "S",
+          "model": "현대 쏘나타",
+          "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "대우 다마스",
+          "maxStars": 1,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
+          ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "대우 티코",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "두산 굴삭기",
+          "maxStars": 1,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
+          ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 캐스퍼",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 포터",
+          "maxStars": 4,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        }
+      ]
+    },
+    {
+      "user": "ㅇ샘",
+      "updatedAt": "2026-12-16T00:15:33.417Z",
+      "updatedAtKst": "2026-12-16T09:15:33.417+09:00",
+      "modelCount": 4,
+      "vehicleCount": 4,
+      "vehicles": [
+        {
+          "grade": "SR",
+          "model": "아우디 RS6 아반트",
+          "maxStars": 3,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "S",
+          "model": "볼보 XC40",
+          "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "기아 레이 EV",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 포터",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        }
+      ]
+    },
+    {
+      "user": "영감",
+      "updatedAt": "2026-12-16T00:15:35.539Z",
+      "updatedAtKst": "2026-12-16T09:15:35.539+09:00",
+      "modelCount": 6,
+      "vehicleCount": 7,
+      "vehicles": [
+        {
+          "grade": "SSR",
+          "model": "페라리 458 이탈리아",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -1447,131 +415,21 @@
         },
         {
           "grade": "S",
-          "model": "XC40 ×1대",
-          "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 4,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            57
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +57%"
-          ]
-        },
-        {
-          "grade": "S",
           "model": "쉐보레 말리부",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 2
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "쉐보레 콜로라도",
-          "maxStars": 2,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 1
-            }
-          ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "제네시스 G70",
-          "maxStars": 2,
+          "maxStars": 5,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
+          "star5Count": 1,
+          "ersBonuses": [
+            null
+          ],
+          "ersStatus": "not-visible",
           "ersEvidence": []
         },
         {
-          "grade": "S",
-          "model": "GR86 ×1대",
-          "maxStars": 5,
-          "quantity": 4,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            },
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            54
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +54%"
-          ]
-        },
-        {
           "grade": "R",
-          "model": "레이 EV ×1대",
-          "maxStars": 5,
-          "quantity": 3,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 2
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            76
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +76%"
-          ]
-        },
-        {
-          "grade": "R",
-          "model": "대우 티코",
-          "maxStars": 3,
+          "model": "대우 다마스",
+          "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -1582,96 +440,152 @@
         {
           "grade": "R",
           "model": "두산 굴삭기",
-          "maxStars": 5,
+          "maxStars": 1,
           "quantity": 2,
           "starBreakdown": [
             {
-              "stars": 5,
-              "qty": 1
-            },
-            {
               "stars": 1,
-              "qty": 1
+              "qty": 2
             }
           ],
-          "star5Count": 1,
-          "ersBonuses": [
-            null
-          ],
-          "ersStatus": "not-visible",
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
           "ersEvidence": []
         },
         {
           "grade": "R",
-          "model": "스파크 ×1대",
-          "maxStars": 5,
-          "quantity": 2,
+          "model": "현대 포터",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        }
+      ]
+    },
+    {
+      "user": "톩끼",
+      "updatedAt": "2026-12-16T00:15:36.855Z",
+      "updatedAtKst": "2026-12-16T09:15:36.855+09:00",
+      "modelCount": 9,
+      "vehicleCount": 13,
+      "vehicles": [
+        {
+          "grade": "SSR",
+          "model": "닛산 GT-R R35",
+          "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "포드 머스탱 GT",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "BMW M4",
+          "maxStars": 1,
+          "quantity": 3,
           "starBreakdown": [
             {
-              "stars": 5,
-              "qty": 1
-            },
-            {
               "stars": 1,
-              "qty": 1
+              "qty": 3
             }
           ],
-          "star5Count": 1,
-          "ersBonuses": [
-            17
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +17%"
-          ]
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "S",
+          "model": "토요타 GR86",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
         },
         {
           "grade": "R",
-          "model": "캐스퍼 ×1대",
-          "maxStars": 5,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 5,
-              "qty": 1
-            },
-            {
-              "stars": 3,
-              "qty": 1
-            }
-          ],
-          "star5Count": 1,
-          "ersBonuses": [
-            91
-          ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +91%"
-          ]
+          "model": "기아 레이 EV",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
         },
         {
           "grade": "R",
-          "model": "포터 ×1대",
-          "maxStars": 5,
+          "model": "대우 다마스",
+          "maxStars": 1,
           "quantity": 2,
           "starBreakdown": [
             {
-              "stars": 5,
-              "qty": 1
-            },
-            {
               "stars": 1,
-              "qty": 1
+              "qty": 2
             }
           ],
-          "star5Count": 1,
-          "ersBonuses": [
-            54
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "대우 티코",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "두산 굴삭기",
+          "maxStars": 1,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
           ],
-          "ersStatus": "collected",
-          "ersEvidence": [
-            "ERS +54%"
-          ]
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 캐스퍼",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
         }
       ]
     }
