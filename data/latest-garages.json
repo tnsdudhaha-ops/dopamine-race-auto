@@ -1,17 +1,17 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-12-20T11:00:21.031Z",
-  "generatedAtKst": "2026-12-20T20:00:21.031+09:00",
+  "generatedAt": "2026-12-21T02:10:26.356Z",
+  "generatedAtKst": "2026-12-21T11:10:26.356+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
   "trackerVersion": "1.0.6",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-12-20T11:00:14.420Z",
-      "updatedAtKst": "2026-12-20T20:00:14.420+09:00",
-      "modelCount": 10,
-      "vehicleCount": 11,
+      "updatedAt": "2026-12-21T02:10:19.766Z",
+      "updatedAtKst": "2026-12-21T11:10:19.766+09:00",
+      "modelCount": 13,
+      "vehicleCount": 14,
       "vehicles": [
         {
           "grade": "SSR",
@@ -60,7 +60,7 @@
         {
           "grade": "S",
           "model": "쉐보레 콜로라도",
-          "maxStars": 2,
+          "maxStars": 3,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -119,7 +119,40 @@
         },
         {
           "grade": "R",
+          "model": "쉐보레 스파크",
+          "maxStars": 2,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "폭스바겐 폴로",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
           "model": "현대 캐스퍼",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "현대 포터",
           "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
@@ -132,14 +165,14 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-12-20T11:00:15.769Z",
-      "updatedAtKst": "2026-12-20T20:00:15.769+09:00",
-      "modelCount": 11,
-      "vehicleCount": 13,
+      "updatedAt": "2026-12-21T02:10:21.108Z",
+      "updatedAtKst": "2026-12-21T11:10:21.108+09:00",
+      "modelCount": 12,
+      "vehicleCount": 15,
       "vehicles": [
         {
           "grade": "SSR",
-          "model": "벤츠 AMG GT R",
+          "model": "페라리 458 이탈리아",
           "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
@@ -163,8 +196,13 @@
           "grade": "S",
           "model": "기아 스팅어",
           "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 2,
+              "qty": 2
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -207,6 +245,17 @@
               "qty": 1
             }
           ],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "S",
+          "model": "현대 아반떼 N",
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -276,8 +325,8 @@
     },
     {
       "user": "피콜로",
-      "updatedAt": "2026-12-20T11:00:17.952Z",
-      "updatedAtKst": "2026-12-20T20:00:17.952+09:00",
+      "updatedAt": "2026-12-21T02:10:23.290Z",
+      "updatedAtKst": "2026-12-21T11:10:23.290+09:00",
       "modelCount": 10,
       "vehicleCount": 14,
       "vehicles": [
@@ -416,29 +465,22 @@
     },
     {
       "user": "ㅇ샘",
-      "updatedAt": "2026-12-20T11:00:16.574Z",
-      "updatedAtKst": "2026-12-20T20:00:16.574+09:00",
+      "updatedAt": "2026-12-21T02:10:21.924Z",
+      "updatedAtKst": "2026-12-21T11:10:21.924+09:00",
       "modelCount": 5,
       "vehicleCount": 6,
       "vehicles": [
         {
           "grade": "SR",
           "model": "아우디 RS6 아반트",
-          "maxStars": 4,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 4,
-              "qty": 1
-            },
-            {
-              "stars": 3,
-              "qty": 1
-            }
+          "maxStars": 5,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 1,
+          "ersBonuses": [
+            null
           ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
+          "ersStatus": "not-visible",
           "ersEvidence": []
         },
         {
@@ -466,9 +508,18 @@
         {
           "grade": "R",
           "model": "폭스바겐 폴로",
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
+          "maxStars": 2,
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 2,
+              "qty": 1
+            },
+            {
+              "stars": 1,
+              "qty": 1
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -489,8 +540,8 @@
     },
     {
       "user": "영감",
-      "updatedAt": "2026-12-20T11:00:19.300Z",
-      "updatedAtKst": "2026-12-20T20:00:19.300+09:00",
+      "updatedAt": "2026-12-21T02:10:24.636Z",
+      "updatedAtKst": "2026-12-21T11:10:24.636+09:00",
       "modelCount": 9,
       "vehicleCount": 10,
       "vehicles": [
@@ -535,12 +586,14 @@
         {
           "grade": "SR",
           "model": "BMW M3",
-          "maxStars": 2,
+          "maxStars": 5,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
+          "star5Count": 1,
+          "ersBonuses": [
+            null
+          ],
+          "ersStatus": "not-visible",
           "ersEvidence": []
         },
         {
@@ -604,10 +657,10 @@
     },
     {
       "user": "톩끼",
-      "updatedAt": "2026-12-20T11:00:20.676Z",
-      "updatedAtKst": "2026-12-20T20:00:20.676+09:00",
+      "updatedAt": "2026-12-21T02:10:26.004Z",
+      "updatedAtKst": "2026-12-21T11:10:26.004+09:00",
       "modelCount": 11,
-      "vehicleCount": 17,
+      "vehicleCount": 19,
       "vehicles": [
         {
           "grade": "SSR",
@@ -662,11 +715,11 @@
           "grade": "SR",
           "model": "현대 제네시스 쿠페",
           "maxStars": 1,
-          "quantity": 2,
+          "quantity": 3,
           "starBreakdown": [
             {
               "stars": 1,
-              "qty": 2
+              "qty": 3
             }
           ],
           "star5Count": 0,
@@ -748,8 +801,13 @@
           "grade": "R",
           "model": "폭스바겐 폴로",
           "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 1,
+              "qty": 2
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
