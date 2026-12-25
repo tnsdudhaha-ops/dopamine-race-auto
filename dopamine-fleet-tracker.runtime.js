@@ -140,7 +140,7 @@
   const CATALOG_BASELINE = {"R":["현대 캐스퍼","쉐보레 스파크","대우 티코","대우 다마스","현대 포터","기아 레이 EV","두산 굴삭기","폭스바겐 폴로","기아 엘란","현대 스쿠프"],"S":["현대 쏘나타","쉐보레 말리부","현대 아이오닉 5","제네시스 G70","현대 아반떼 N","현대 싼타페","쉐보레 콜로라도","볼보 XC40","토요타 GR86","기아 스팅어","기아 K5"],"SR":["BMW M3","BMW M4","포르쉐 718","포드 머스탱 GT","쉐보레 콜벳","벤츠 G바겐","테슬라 사이버트럭","아우디 RS6 아반트","토요타 수프라","현대 아이오닉 6 N","캐터필러 불도저","현대 제네시스 쿠페","테슬라 모델 S"],"SSR":["제네시스 마그마 GT","페라리 458 이탈리아","람보르기니 아벤타도르","포르쉐 911","아우디 R8","닛산 GT-R R35","볼보 P1800","테슬라 로드스터","페라리 루체","벤츠 AMG GT R","애스턴마틴 DB12","BMW M5 E60"]};
   const BASELINE_DATE = '2026-12-20';
   const canonicalText=s=>clean(String(s||'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF\uFE0F]/g,''));
-  const specialKind=s=>/이벤트|EVENT|한정|LIMITED|콜라보|COLLAB/i.test(s)?'event':/히든|HIDDEN|핫딜|HOTDEAL/i.test(s)?'hidden':/특수|SPECIAL/i.test(s)?'special':null;
+  const specialKind=s=>/이벤트|EVENT|한정|LIMITED|콜라보|COLLAB/i.test(s)?'event':/히든|HIDDEN|핫딜|HOT\s*DEAL/i.test(s)?'hidden':/특수|SPECIAL/i.test(s)?'special':null;
   function badgeInfo(raw){
     const label=canonicalText(raw);
     // Only a complete badge, not a grade-like word inside a car name.
@@ -153,13 +153,17 @@
   }
   function gradeEvidence(card,head){
     const lines=head.split('\n').map(canonicalText).filter(Boolean);
-    const evidence=lines.map(badgeInfo).filter(Boolean);
-    const nodes=[card,...card.querySelectorAll('[data-grade],[data-rarity],[data-variant],[data-event],[aria-label],[title]')];
+    const evidence=(card.innerText||card.textContent||'').split('\n').map(badgeInfo).filter(Boolean);
+    const nodes=[card,...card.querySelectorAll('[data-grade],[data-rarity],[data-variant],[data-event],[aria-label],[title],[class]')];
     for(const node of nodes){
       for(const attr of ['data-grade','data-rarity','aria-label','title']){
         const raw=node.getAttribute?.(attr);
         const b=badgeInfo(raw);
         if(b)evidence.push(b);
+      }
+      for(const token of String(node.getAttribute?.('class')||'').split(/\s+/)){
+        const m=token.match(/^(?:grade|rarity|badge)[_-](SSR|SR|S|R)$/i);
+        if(m)evidence.push({grade:m[1].toUpperCase(),variant:null,label:token});
       }
     }
     // Old inline header format: only accept a leading bare/decorated grade,
@@ -171,7 +175,7 @@
     }
     const grades=[...new Set(evidence.map(x=>x.grade))];
     const variants=[...new Set([...evidence.map(x=>x.variant),...(card.innerText||card.textContent||'').split('\n').map(variantTag),
-      ...nodes.flatMap(n=>[variantTag(n.getAttribute?.('data-variant')),n.getAttribute?.('data-event')==='true'?'event':null])].filter(Boolean))];
+      ...nodes.flatMap(n=>[variantTag(n.getAttribute?.('data-variant')),variantTag(n.getAttribute?.('aria-label')),variantTag(n.getAttribute?.('title')),n.getAttribute?.('data-event')==='true'?'event':null])].filter(Boolean))];
     return {grade:grades.length===1?grades[0]:null,conflict:grades.length>1||variants.length>1,
       variant:variants.length===1?variants[0]:null,inline,labels:[...new Set(evidence.map(x=>x.label))].slice(0,8)};
   }
