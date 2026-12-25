@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.7';
+  const VERSION = '1.0.8';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'GTR':'구레긔','○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -121,7 +121,7 @@
     return currentGarageOwner();
   }
   function expectedTotal(p) {
-    const m=(p?.innerText||'').match(/보유차량\s*[·•:]?\s*(\d+)\s*대/);
+    const m=(p?.innerText||'').match(/보유\s*차량\s*[·•:]?\s*(\d+)\s*대/);
     return m ? Number(m[1]) : null;
   }
   function readStar5Ers(raw,stars,qty,breakdown){
@@ -136,27 +136,121 @@
   const evidence=matches.slice(0,12).map(m=>m[0].replace(/\s+/g,' ').trim().slice(0,100));
   return {star5Count:count,ersBonuses:confirmed?values:count===null?[]:Array(count).fill(null),ersStatus:confirmed?'collected':!matches.length?'not-visible':'ambiguous',ersEvidence:evidence};
 }
-  // These two hot-deal models are documented R variants. The special badge
-  // may be decorative or joined to R without whitespace in the DOM.
+  // The official baseline is dated evidence, never a recognition whitelist.
+  const CATALOG_BASELINE = {"R":["현대 캐스퍼","쉐보레 스파크","대우 티코","대우 다마스","현대 포터","기아 레이 EV","두산 굴삭기","폭스바겐 폴로","기아 엘란","현대 스쿠프"],"S":["현대 쏘나타","쉐보레 말리부","현대 아이오닉 5","제네시스 G70","현대 아반떼 N","현대 싼타페","쉐보레 콜로라도","볼보 XC40","토요타 GR86","기아 스팅어","기아 K5"],"SR":["BMW M3","BMW M4","포르쉐 718","포드 머스탱 GT","쉐보레 콜벳","벤츠 G바겐","테슬라 사이버트럭","아우디 RS6 아반트","토요타 수프라","현대 아이오닉 6 N","캐터필러 불도저","현대 제네시스 쿠페","테슬라 모델 S"],"SSR":["제네시스 마그마 GT","페라리 458 이탈리아","람보르기니 아벤타도르","포르쉐 911","아우디 R8","닛산 GT-R R35","볼보 P1800","테슬라 로드스터","페라리 루체","벤츠 AMG GT R","애스턴마틴 DB12","BMW M5 E60"]};
+  const BASELINE_DATE = '2026-12-20';
+  const canonicalText=s=>clean(String(s||'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF\uFE0F]/g,''));
+  const specialKind=s=>/이벤트|EVENT|한정|LIMITED|콜라보|COLLAB/i.test(s)?'event':/히든|HIDDEN|핫딜|HOTDEAL/i.test(s)?'hidden':/특수|SPECIAL/i.test(s)?'special':null;
+  function badgeInfo(raw){
+    const label=canonicalText(raw);
+    // Only a complete badge, not a grade-like word inside a car name.
+    const compact=label.toUpperCase().replace(/이벤트|EVENT|한정|LIMITED|콜라보|COLLAB|히든|HIDDEN|핫딜|HOT\s*DEAL|특수|SPECIAL|등급|GRADE|RARITY|차량/g,'').replace(/[\s\p{P}\p{S}\p{M}]/gu,'');
+    return /^(SSR|SR|S|R)$/.test(compact)?{grade:compact,variant:specialKind(label),label}:null;
+  }
+  function variantTag(raw){
+    const label=canonicalText(raw);
+    return /^(?:이벤트|EVENT|한정|LIMITED|콜라보|COLLAB|히든|HIDDEN|핫딜|HOT\s*DEAL|특수|SPECIAL)(?:\s*(?:전용|차량|CAR))?$/i.test(label.replace(/[\p{P}\p{S}]/gu,'').trim())?specialKind(label):null;
+  }
+  function gradeEvidence(card,head){
+    const lines=head.split('\n').map(canonicalText).filter(Boolean);
+    const evidence=lines.map(badgeInfo).filter(Boolean);
+    const nodes=[card,...card.querySelectorAll('[data-grade],[data-rarity],[data-variant],[data-event],[aria-label],[title]')];
+    for(const node of nodes){
+      for(const attr of ['data-grade','data-rarity','aria-label','title']){
+        const raw=node.getAttribute?.(attr);
+        const b=badgeInfo(raw);
+        if(b)evidence.push(b);
+      }
+    }
+    // Old inline header format: only accept a leading bare/decorated grade,
+    // never search arbitrary tokens such as "모델 S" or "GT R".
+    let inline=null;
+    if(!evidence.length&&lines.length){
+      const m=lines[0].match(/^(\S+)\s+(.+)$/);
+      if(m&&badgeInfo(m[1])){inline=m[1];evidence.push(badgeInfo(inline));}
+    }
+    const grades=[...new Set(evidence.map(x=>x.grade))];
+    const variants=[...new Set([...evidence.map(x=>x.variant),...(card.innerText||card.textContent||'').split('\n').map(variantTag),
+      ...nodes.flatMap(n=>[variantTag(n.getAttribute?.('data-variant')),n.getAttribute?.('data-event')==='true'?'event':null])].filter(Boolean))];
+    return {grade:grades.length===1?grades[0]:null,conflict:grades.length>1||variants.length>1,
+      variant:variants.length===1?variants[0]:null,inline,labels:[...new Set(evidence.map(x=>x.label))].slice(0,8)};
+  }
+  function vehicleIdentity(v){
+    return [v.grade,canonicalText(v.model),v.stars??v.maxStars??null,...(v.variant&&v.variant!=='hidden'?[v.variant]:v.variant==='hidden'&&!v.hiddenR?['hidden']:[])].join('|');
+  }
+  function catalogIdentity(v){
+    return JSON.stringify([v.grade,canonicalText(v.model),v.variant||(v.hiddenR?'hidden':'')]);
+  }
   function hiddenRModel(raw,summaryRe){
-    const text=String(raw||'').replace(/[\u200B-\u200D\uFEFF]/g,'');
+    const head=String(raw||'').split(summaryRe)[0].split('\n').map(canonicalText).filter(Boolean);
+    for(const model of ['기아 엘란','현대 스쿠프']){
+      if(head.includes(model)||head.some((line,i)=>line+' '+head[i+1]===model))return model;
+    }
+    return null;
+  }
+  function cardHeader(card,summaryRe){
+    const text=card.innerText||card.textContent||'';
     const summary=text.match(summaryRe);
     if(!summary)return null;
-    const head=text.slice(0,summary.index).trim();
-    const matches=[
-      ['기아 엘란',/(?:^|\n)[^\S\n]*기아\s*엘란[^\S\n]*(?=\n|$)/],
-      ['현대 스쿠프',/(?:^|\n)[^\S\n]*현대\s*스쿠프[^\S\n]*(?=\n|$)/]
-    ].filter(([,re])=>re.test(head));
-    return matches.length===1?matches[0][0]:null;
+    const head=text.slice(0,summary.index);
+    const info=gradeEvidence(card,head);
+    const hidden=hiddenRModel(text,summaryRe);
+    if(info.conflict||(hidden&&info.grade&&info.grade!=='R'))return {conflict:true};
+    const grade=info.grade||(hidden?'R':null);
+    if(!grade)return null;
+    const lines=head.split('\n').map(canonicalText).filter(Boolean);
+    if(info.inline)lines[0]=lines[0].slice(info.inline.length).trim();
+    const names=lines.filter(x=>x&&!badgeInfo(x)&&!variantTag(x)&&
+      !/^(?:ERS\b|⚡|탑승\s*중|대표\s*차량|보유\s*차량|차고|최고\s*★)/.test(x)&&
+      !/^\d+\s*(?:RP|E)$/.test(x));
+    // A title is one line (full name) or two lines (maker + model).
+    // Refuse ambiguous outer dialog text instead of guessing a new model.
+    const model=hidden||((names.length===1||names.length===2)?names.join(' '):'');
+    if(!model||model.length>80||!/[\p{L}\p{N}]/u.test(model))return null;
+    const variant=hidden?(info.variant==='event'?'event':'hidden'):info.variant;
+    return {grade,model,hidden,variant,labels:info.labels,summary};
+  }
+  function mergeVehicleCatalog(previous,payload){
+    const official=Object.entries(CATALOG_BASELINE).flatMap(([grade,models])=>models.map(model=>({
+      grade,model,...(['기아 엘란','현대 스쿠프'].includes(model)?{variant:'hidden'}:{})
+    })));
+    const officialKeys=new Set(official.map(catalogIdentity));
+    const observations=new Map();
+    const priorCatalog=previous.vehicleCatalog;
+    if(priorCatalog&&(priorCatalog.schema!=='dopamine-race-observed-catalog-v1'||!Array.isArray(priorCatalog.observed)))
+      throw new Error('기존 도감 형식 확인 실패');
+    for(const v of priorCatalog?.observed||[]){
+      if(!v||!['R','S','SR','SSR'].includes(v.grade)||!v.model||!v.firstSeenAt||!v.lastSeenAt)
+        throw new Error('기존 도감 항목 확인 실패');
+      observations.set(catalogIdentity(v),v);
+    }
+    // Import the previous verified snapshot too, so a sold model is retained on migration.
+    const ingest=snapshot=>{
+      for(const p of snapshot.participants||[])for(const v of p.vehicles||[]){
+        if(!['R','S','SR','SSR'].includes(v.grade)||!v.model)continue;
+        const key=catalogIdentity(v),at=p.updatedAt||snapshot.generatedAt;
+        if(!at||!Number.isFinite(Date.parse(at)))continue;
+        const old=observations.get(key);
+        const variant=v.variant||(v.hiddenR?'hidden':null);
+        observations.set(key,{grade:v.grade,model:canonicalText(v.model),...(variant?{variant}:{}),
+          status:officialKeys.has(key)?'official-baseline':'observed-only',
+          firstSeenAt:old&&old.firstSeenAt<at?old.firstSeenAt:at,
+          lastSeenAt:old&&old.lastSeenAt>at?old.lastSeenAt:at,
+          gradeEvidence:[...new Set([...(old?.gradeEvidence||[]),...(v.gradeEvidence||[])])].slice(0,12)});
+      }
+    };
+    ingest(previous);
+    const before=new Set(observations.keys());
+    ingest(payload);
+    const observed=[...observations.values()].sort((a,b)=>catalogIdentity(a).localeCompare(catalogIdentity(b)));
+    const newCount=observed.filter(v=>v.status==='observed-only'&&!before.has(catalogIdentity(v))).length;
+    return {schema:'dopamine-race-observed-catalog-v1',officialBaselineDate:BASELINE_DATE,
+      officialBaseline:official,observed,observedOnlyCount:observed.filter(v=>v.status==='observed-only').length,newCount};
   }
   function parseGarage(p,rejected=null) {
     if (!p) return [];
     const items=[];
     const summaryRe=/최고\s*★\s*([1-5])\s*[·•]?\s*(\d+)\s*대/;
-    const gradeRe=/(?:^|\s)(SSR|SR|S|R)(?=\s|$)/;
-    // Prefer a badge on its own line over grade-like words in model names.
-    const badgeRe=/(?:^|\n)[^\S\n]*(SSR|SR|S|R)[^\S\n]*(?=\n|$)/;
-    const readGrade=text=>text.match(badgeRe)||text.match(gradeRe);
     const reject=(raw,reason)=>{
       if(rejected&&rejected.size<12)rejected.add(reason+' '+clean(raw).slice(0,90));
     };
@@ -168,45 +262,32 @@
       return ![...el.children].some(ch=>summaryRe.test(ch.textContent||''));
     });
     for(const leaf of candidates) {
-      let card=leaf,legacyGradeCard=null;
-      let hidden=hiddenRModel(leaf.innerText||leaf.textContent||'',summaryRe);
-      for(let i=0;i<5 && card.parentElement && card.parentElement!==p;i++){
+      let card=leaf,header=null,headerCard=null;
+      // Stop at the first complete single-model scope; a grade conflict is
+      // never replaced by a broader parent. Keep unknown cards rejected.
+      for(let i=0;i<=7;i++){
+        const raw=card.innerText||card.textContent||'';
+        if(raw.length>650||(raw.match(/최고\s*★\s*[1-5]\s*[·•]?\s*\d+\s*대/g)||[]).length!==1)break;
+        if(/보유\s*차량/.test(raw))break;
+        const candidate=cardHeader(card,summaryRe);
+        if(candidate?.conflict){header=candidate;break;}
+        if(candidate){
+          if(header&&(candidate.model!==header.model||candidate.grade!==header.grade))break;
+          header=candidate;headerCard=card;
+        }else if(header)break;
+        if(!card.parentElement||card.parentElement===p)break;
         const parent=card.parentElement;
-        const text=parent.innerText||parent.textContent||'';
-        if(text.length>650) break;
-        if((text.match(/최고\s*★\s*[1-5]\s*[·•]?\s*\d+\s*대/g)||[]).length>1) break;
-        const candidateHidden=hiddenRModel(text,summaryRe);
-        const candidateGrade=readGrade(text);
-        // Once the exact hidden title is found, only expand within the same
-        // single-model scope (for sibling star counts/ERS); never absorb another title.
-        if(hidden&&candidateHidden!==hidden)break;
+        const next=parent.innerText||parent.textContent||'';
+        if(next.length>650||(next.match(/최고\s*★\s*[1-5]\s*[·•]?\s*\d+\s*대/g)||[]).length!==1||/보유\s*차량/.test(next))break;
         card=parent;
-        if(candidateHidden){
-          hidden=candidateHidden;
-          if(candidateGrade&&candidateGrade[1]!=='R')break;
-          continue;
-        }
-        if(candidateGrade&&!legacyGradeCard)legacyGradeCard=card;
-        if(badgeRe.test(text))break;
       }
-      // Retain the original inline-badge fallback if no standalone badge exists.
-      if(!hidden&&!badgeRe.test(card.innerText||card.textContent||'')&&legacyGradeCard)card=legacyGradeCard;
+      if(headerCard&&!header?.conflict)card=headerCard;
       const t=card.innerText||card.textContent||'';
-      const summary=t.match(summaryRe);
-      const grade=readGrade(t);
-      if(!summary||(!grade&&!hidden)){reject(t,'등급/요약 미인식:');continue;}
-      if(hidden&&grade&&grade[1]!=='R'){reject(t,'히든 R 등급 불일치:');continue;}
+      if(!header||header.conflict){reject(t,header?.conflict?'등급/유형 충돌:':'등급/차종 미인식:');continue;}
+      const {grade,model,hidden,variant,labels,summary}=header;
       const lines=t.split(/\n/).map(clean).filter(Boolean);
       const ix=lines.findIndex(x=>summaryRe.test(x));
       if(ix<0){reject(t,'성급 요약 미인식:');continue;}
-      const before=lines.slice(0,ix);
-      const gradeIx=before.findIndex(x=>/^(SSR|SR|S|R)$/.test(x));
-      const relevant=gradeIx>=0?before.slice(gradeIx+1):before;
-      const filtered=relevant.filter(x=>!(/^(SSR|SR|S|R)$/.test(x)||
-        /^(?:ERS|⚡|탑승중|최고\s*★|보유\s*차량)/.test(x)||
-        /^\d+\s*(?:RP|E)$/.test(x)));
-      const model=hidden||filtered.slice(-2).join(' ').trim();
-      if(!model||model.length>80){reject(t,'차종 미인식:');continue;}
       const qty=Number(summary[2]),stars=Number(summary[1]);
       const breakdown=[];
       for(const m of lines.slice(ix+1).join(' ').matchAll(/([1-5])\s*성\s*[×x]\s*(\d+)/g))
@@ -229,15 +310,15 @@
           if(ers.ersStatus==='collected')break;
         }
       }
-      items.push({grade:hidden?'R':grade[1],model,stars,qty,breakdown:verifiedBreakdown,...ers,...(hidden?{hiddenR:true}:{})});
+      items.push({grade,model,stars,qty,breakdown:verifiedBreakdown,...ers,...(hidden&&variant==='hidden'?{hiddenR:true}:{}),...(variant?{variant}:{}),gradeEvidence:labels});
     }
     const map=new Map();
-    for(const v of items) map.set([v.grade,v.model,v.stars].join('|'),v);
+    for(const v of items) map.set(vehicleIdentity(v),v);
     return [...map.values()];
   }
   function differences(a,b) {
-    const x = new Map(a.map(v=>[[v.grade,v.model,v.stars].join('|'),v.qty]));
-    const y = new Map(b.map(v=>[[v.grade,v.model,v.stars].join('|'),v.qty]));
+    const x = new Map(a.map(v=>[vehicleIdentity(v),v.qty]));
+    const y = new Map(b.map(v=>[vehicleIdentity(v),v.qty]));
     return [...new Set([...x.keys(),...y.keys()])].map(k=>({key:k,delta:(y.get(k)||0)-(x.get(k)||0)})).filter(v=>v.delta);
   }
   let collecting = false;
@@ -266,7 +347,7 @@
     const seen = new Map(), rejected=new Set();
     const collect = () => {
       for (const v of parseGarage(p,rejected)) {
-        const key=[v.grade,v.model,v.stars].join('|'),old=seen.get(key);
+        const key=vehicleIdentity(v),old=seen.get(key);
         if(old&&old.qty===v.qty&&JSON.stringify(old.breakdown)===JSON.stringify(v.breakdown)){
           if(old.ersStatus==='conflicting'){continue;}
           if(old.ersStatus==='collected'&&v.ersStatus==='collected'&&JSON.stringify([...old.ersBonuses].sort((a,b)=>a-b))!==JSON.stringify([...v.ersBonuses].sort((a,b)=>a-b))){
@@ -305,8 +386,9 @@
         lastCaptureFailure='스크롤 완료 실패 '+cars.length+'종';if(!silent)note(lastCaptureFailure);return false;
       }
       const rejectionHint=rejected.size?' · 미인식 후보: '+[...rejected].slice(0,2).join(' / '):'';
-      if (!cars.length) {lastCaptureFailure='차량 카드 0건 인식'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
-      if (expected!==null && total!==expected) {lastCaptureFailure='수량 불일치: 게임 '+expected+'대 / 인식 '+total+'대'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
+      if (expected===null) {lastCaptureFailure='보유 수량 미확인'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
+      if (!cars.length && expected!==0) {lastCaptureFailure='차량 카드 0건 인식'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
+      if (total!==expected) {lastCaptureFailure='수량 불일치: 게임 '+expected+'대 / 인식 '+total+'대'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
       const prev = db.garages[actual]?.vehicles || [];
       const changes = differences(prev,cars);
       const at = date();
@@ -388,7 +470,7 @@
       participants:USERS.map(user=>{
         const g=db.garages[user];
         const vehicles=(g?.vehicles||[]).map(v=>({
-          grade:v.grade,model:v.model,...(v.hiddenR===true?{hiddenR:true}:{}),maxStars:Number(v.stars),
+          grade:v.grade,model:v.model,...(v.hiddenR===true?{hiddenR:true}:{}),...(v.variant?{variant:v.variant}:{}),gradeEvidence:v.gradeEvidence||[],maxStars:Number(v.stars),
           quantity:Number(v.qty),starBreakdown:Array.isArray(v.breakdown)?v.breakdown:[],
           star5Count:v.star5Count??(v.stars===5?(v.qty===1?1:null):0),
           ersBonuses:Array.isArray(v.ersBonuses)?v.ersBonuses:[],
@@ -432,10 +514,17 @@
   }
   async function uploadAiGarageJson(payload,token){
     const prior=await ghRequest('GET',token);
-    if(prior.status!==200&&prior.status!==404)throw new Error('GitHub 기존 원본 HTTP '+prior.status+' · '+String(prior.data?.message||''));
-    const sha=prior.status===200?prior.data?.sha:null;
+    if(prior.status!==200)throw new Error('GitHub 기존 원본 HTTP '+prior.status+' · '+String(prior.data?.message||''));
+    const sha=prior.data?.sha;
     if(prior.status===200&&!sha)throw new Error('기존 원본 SHA 확인 실패');
-    const body={message:'Update latest garages '+payload.generatedAt,content:base64Utf8(JSON.stringify(payload,null,2)),branch:'main'};
+    let previous={participants:[]};
+    if(prior.status===200){
+      if(prior.data?.encoding!=='base64'||typeof prior.data.content!=='string')throw new Error('기존 차고 원문 확인 실패');
+      previous=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(prior.data.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+      if(previous.schema!=='dopamine-race-garages-ai-v1'||!Array.isArray(previous.participants))throw new Error('기존 차고 형식 확인 실패');
+    }
+    payload.vehicleCatalog=mergeVehicleCatalog(previous,payload);
+    const body={message:'Update latest garages and observed catalog '+payload.generatedAt,content:base64Utf8(JSON.stringify(payload,null,2)),branch:'main'};
     if(sha)body.sha=sha;
     const saved=await ghRequest('PUT',token,JSON.stringify(body));
     if(saved.status!==200&&saved.status!==201)throw new Error('GitHub 업로드 HTTP '+saved.status+' · '+String(saved.data?.message||''));
@@ -460,7 +549,7 @@
       const knownStar5=vehicles.reduce((n,v)=>n+(v.star5Count??(v.maxStars===5?1:0)),0);
       const captured=vehicles.reduce((n,v)=>n+v.ersBonuses.filter(Number.isInteger).length,0);
       const unknownStar5=vehicles.some(v=>v.maxStars===5&&v.star5Count===null);
-      note('GitHub 자동 업로드 성공 · '+toKst(payload.generatedAt)+' · 총 '+payload.participants.reduce((n,p)=>n+p.vehicleCount,0)+'대 · ERS '+captured+'/'+knownStar5+'대'+(unknownStar5?' (★5 수량 일부 미확정)':'')+(captured<knownStar5||unknownStar5?' · ERS 미확인 있음':'')+(pendingQuotaSave?' · ⚠ 로컬 저장공간 초과: GitHub 업로드 완료, 브라우저 저장 보류':''));
+      note('GitHub 자동 업로드 성공 · '+toKst(payload.generatedAt)+' · 총 '+payload.participants.reduce((n,p)=>n+p.vehicleCount,0)+'대 · 신규 관측 도감 '+payload.vehicleCatalog.newCount+'종 (누적 '+payload.vehicleCatalog.observedOnlyCount+'종) · ERS '+captured+'/'+knownStar5+'대'+(unknownStar5?' (★5 수량 일부 미확정)':'')+(captured<knownStar5||unknownStar5?' · ERS 미확인 있음':'')+(pendingQuotaSave?' · ⚠ 로컬 저장공간 초과: GitHub 업로드 완료, 브라우저 저장 보류':''));
       return true;
     }catch(e){
       const err=String(e?.message||e);
