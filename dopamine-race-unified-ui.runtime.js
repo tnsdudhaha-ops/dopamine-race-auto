@@ -1,19 +1,19 @@
 // Dopamine Unified UI runtime — loaded from pinned GitHub commit by the stable bootstrap.
 // This file is not a userscript. The bootstrap provides page window and GM upload functions.
-// UI layout: garage-only-v1.0.0 (2026-11-27). Presentation only; all existing controls and handlers preserved. Manual recorder v0.1.6 unchanged.
+// UI layout: garage-auction-v1.1.0 (2026-12-27). Local auction history; all existing controls and handlers preserved. Manual recorder v0.1.6 unchanged.
 (function () {
 'use strict';
 if(window.__dopamineUnifiedControl?.active)return;
 const autoRoot=document.getElementById('dopamine-auto-v336-ui');
 if(autoRoot)autoRoot.style.setProperty('display','none','important');
-const box=document.createElement('div');box.id='du-integrated';box.dataset.uiLayout='garage-only-v1.0.0';
+const box=document.createElement('div');box.id='du-integrated';box.dataset.uiLayout='garage-auction-v1.1.0';
 box.innerHTML='<style>'+
 '#du-integrated *{box-sizing:border-box}#du-integrated{font:11px/1.38 system-ui,sans-serif;color:#e9f3ff}'+
 '#du-integrated .panel{width:208px;max-width:calc(100vw - 16px);background:#152337;border:1px solid #667b91;border-radius:10px;padding:7px;box-shadow:0 5px 19px #0009;max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain}'+
 '#du-integrated button{border:0;border-radius:5px;color:white;background:#38536e;padding:7px 3px;min-height:32px;font:700 10px/1.3 system-ui,sans-serif;cursor:pointer}'+
 '#du-integrated button:disabled{opacity:.48;cursor:not-allowed}'+
-// Keep the existing control DOM and event handlers, but expose only garage refresh.
-'#du-integrated button:not(#du-garage){display:none!important}'+
+// Keep the existing control DOM and event handlers, but expose garage and auction refresh.
+'#du-integrated button:not(#du-garage):not(#du-auction){display:none!important}'+
 '#du-integrated .race-buttons{grid-template-columns:1fr}'+
 '#du-integrated .head{display:flex;align-items:center;justify-content:space-between;gap:4px;touch-action:none;margin-bottom:5px;cursor:move}'+
 '#du-integrated .head strong{font-size:12px;white-space:nowrap}#du-integrated .head-actions{display:flex;align-items:center;gap:3px}'+
@@ -44,7 +44,7 @@ box.innerHTML='<style>'+
 '</style>'+
 '<div class="panel"><div class="head"><strong>🏎 AUTO</strong><div class="head-actions"><button id="du-auto">주행</button><button id="du-analyze">📊</button><button id="du-tools">⚙</button></div></div>'+
 '<div class="status" id="du-status">초기화 중…</div>'+
-'<div class="section" id="du-race"><label class="run-config">연속 <input id="du-run-limit" type="number" min="0" max="18" step="1" value="0" inputmode="numeric">판 <small>(0=타이어 모두)</small></label><div class="grid race-buttons"><button id="du-one">▶ 1판</button><button id="du-chain">🔁 연속</button><button id="du-stop" style="background:#a5313e">■ 중지</button><button id="du-garage">🚗 차고 갱신</button></div><div class="status" id="du-race-status"></div><div class="status" id="du-garage-status" hidden></div></div>'+
+'<div class="section" id="du-race"><label class="run-config">연속 <input id="du-run-limit" type="number" min="0" max="18" step="1" value="0" inputmode="numeric">판 <small>(0=타이어 모두)</small></label><div class="grid race-buttons"><button id="du-one">▶ 1판</button><button id="du-chain">🔁 연속</button><button id="du-stop" style="background:#a5313e">■ 중지</button><button id="du-garage">🚗 차고 갱신</button><button type="button" id="du-auction">경매 갱신</button></div><div class="status" id="du-race-status"></div><div class="status" id="du-garage-status" hidden></div></div>'+
 '<div class="status" id="du-cloud-state">☁ Google Sheets 확인 중…</div>'+
 '<div class="section" id="du-advanced" hidden><div class="tools-heading">⚙ 빠른 도구</div>'+
 '<div class="grid" id="du-tools-primary"><button id="du-log">📋 입력 기록</button><button id="du-cloud-diagnostic">🧪 전송 진단</button><div id="du-manual-shortcut"></div><button id="du-force">⛔ 즉시 중지</button></div>'+
@@ -172,6 +172,7 @@ const cloudUploader=(()=>{
   return {configure,retry:()=>{retryAfter=0;uploadPending(true);},state,transferAudit:readAudit,acknowledgedIds:sentIds,destroy:()=>{disposed=true;clearInterval(timer);}};
 })();
 const fieldNames=[['brakeY','브레이크 판정선 Y'],['boostY','부스터 판정선 Y'],['brakeOffset','브레이크 보정 px'],['boostOffset','부스터 보정 px'],['predictionMs','예측 시간 ms'],['boostZones','부스터 구간 수'],['colorTolerance','색상 허용 오차'],['tolerance','판정 허용 오차']];
+let auctionBusy=false;
 let view='race',notice='',drag=null,moved=false,diagnosticSnapshot='',garageRequested=false;
 const RECORDER_AUDIT_KEY='dopamine-uploader:recorder-audit-v1';
 const readRecorderAudit=()=>{
@@ -231,7 +232,8 @@ function render(){
  q('#du-auto').disabled=!!a.running;q('#du-analyze').disabled=!!a.running;
  q('#du-one').disabled=active||busy;q('#du-chain').disabled=active||busy;
  q('#du-run-limit').disabled=active||busy;
- q('#du-garage').disabled=active||busy;
+ q('#du-garage').disabled=active||busy||auctionBusy;
+ q('#du-auction').disabled=active||busy||auctionBusy;
  q('#du-stop').disabled=!active||!!a.running||!!a.stopAfterCurrent;
  q('#du-stop').textContent=a.stopAfterCurrent?'⏳ 중지 예약':'■ 다음 판 전 중지';
  q('#du-race').hidden=view!=='race';q('#du-advanced').hidden=view!=='tools';q('#du-report').hidden=view!=='report';
@@ -271,6 +273,137 @@ q('#du-stop').onclick=()=>{
  if(!press('stop-btn'))return say('AUTO 중지 버튼 연결 실패');
  say('다음 주행 시작 전 AUTO 중지 요청 완료');
 };
+
+
+const auctionKey='du-auctions-v1:'+location.host;
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+function readAwards(history){
+ const records=[], rejected=[];
+ for(const row of history.querySelectorAll('table tbody tr')){
+  const c=row.cells;
+  if(c.length<5){if(c.length>1)rejected.push(clean(row.innerText));continue;}
+  const date=clean(c[0].innerText).match(/^(\d{2}|\d{4})\.(\d\d)\.(\d\d)$/);
+  const item=clean(c[1].querySelector('.s2-auction-vehicle-name')?.textContent||c[1].innerText);
+  const grade=c[1].querySelector('[data-grade]')?.dataset.grade||'기타';
+  const stars=c[1].querySelector('.s2-auction-stars')?.textContent.match(/★/g)?.length||null;
+  const winner=clean(c[2].querySelector('.luck-player-name')?.textContent||c[2].innerText);
+  const amount=clean(c[3].querySelector('.energy-value')?.textContent||c[3].innerText).replace(/,/g,'');
+  if(!date||!item||!winner||/유찰|미정|대기|^[-—]$/.test(winner)||!(/^\d+$/.test(amount)&&+amount>0)){
+   rejected.push(clean(row.innerText));continue;
+  }
+  records.push({day:date[1].padStart(4,'20')+'-'+date[2]+'-'+date[3],item,grade,stars,winner,price:+amount});
+ }
+ return {records,rejected};
+}
+function summarizeAwards(records){
+ const groups=new Map();
+ for(const r of records){
+  const label=(r.day<'2026-12-27'?'종전':'변경 후')+' · '+r.winner+' · '+r.grade+' '+(r.stars?'★'+r.stars:'');
+  if(!groups.has(label))groups.set(label,[]);
+  groups.get(label).push(r.price);
+ }
+ return [...groups].map(([k,v])=>{
+  v.sort((a,b)=>a-b);
+  return k+'  '+v.length+'건 · 중앙 '+(v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2+'E · 최고 '+v[v.length-1]+'E';
+ }).join('\n');
+}
+function auctionReport(title,db){
+ const dlg=document.createElement('dialog');
+ dlg.style.cssText='background:#142137;color:#fff;border:1px solid #65829e;border-radius:12px;width:min(94vw,480px);max-height:78vh;overflow:auto;padding:14px;font:13px/1.6 system-ui';
+ const add=(tag,s)=>{const el=document.createElement(tag);el.textContent=s;dlg.append(el);return el;};
+ add('strong',title);
+ const rows=Object.values(db.results).sort((a,b)=>b.day.localeCompare(a.day));
+ const data=JSON.stringify({results:rows,bids:db.bids,publicDetails:db.details});
+ const copy=add('button','분석용 복사'),close=add('button','닫기');
+ for(const el of [copy,close]){el.type='button';el.style.cssText='margin:6px;padding:7px;background:#30547e;border:0;border-radius:6px;color:white';}
+ close.onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove();
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(data);copy.textContent='복사 완료';}
+ catch{const area=add('textarea','');area.value=data;area.readOnly=true;copy.after(area);area.select();copy.textContent='길게 눌러 복사';}};
+ add('div','기기 누적 '+rows.length+'건 · 낙찰가 기준 · 패찰자/미입찰 추정 제외');
+ add('div',rows.slice(0,6).map(r=>r.day.slice(5)+' '+r.item+' '+(r.stars?'★'+r.stars:'')+' · '+r.winner+' '+r.price+'E').join('\n')).style.whiteSpace='pre-line';
+ add('hr','');
+ const players=new Map();
+ for(const bids of Object.values(db.bids||{}))for(const {name,price} of bids){
+  const list=players.get(name)||[];list.push(price);players.set(name,list);
+ }
+ add('div',players.size?'공개 최종 입찰 · '+[...players].map(([n,v])=>n+' '+v.length+'건 평균 '+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'E').join(' / '):'최종 입찰표 미확인');
+ add('hr','');
+ add('div',summarizeAwards(rows)).style.whiteSpace='pre-line';
+ for(const [day,raw] of Object.entries(db.details).sort().reverse().slice(0,3)){
+  const det=add('details','');const s=document.createElement('summary');s.textContent=day+' 공개 화면 원문';det.append(s,document.createTextNode(raw));
+ }
+ document.body.append(dlg);dlg.showModal();
+}
+q('#du-auction').onclick=async()=>{
+ if(auctionBusy||getF().busy||getA().running||getA().chainEnabled)return;
+ auctionBusy=true;render();
+ const btn=q('#du-auction');btn.textContent='경매 읽는 중…';
+ const wait=()=>new Promise(r=>setTimeout(r,150));
+ const market=()=>[...document.querySelectorAll('.s2-auction-market')].find(e=>e.getClientRects().length);
+ let opened=false,expanded=false,db;
+ try{
+  db=JSON.parse(GM_getValue(auctionKey,'{"results":{},"details":{}}'));
+  if(!db?.results||!db?.details)throw Error('저장 형식 오류');
+  if(!market()){
+   const entry=[...document.querySelectorAll('button[aria-label="핫딜 경매장 열기"]')].find(e=>e.getClientRects().length);
+   if(!entry)throw Error('핫딜이 보이는 화면에서 다시 눌러줘');
+   entry.click();opened=true;
+  }
+  const history=()=>market()?.querySelector('.s2-auction-history');
+  for(let i=0;i<40&&!history()?.querySelector('tbody tr td:nth-child(5)');i++)await wait();
+  const more=history()?.querySelector('button.s2-auction-history-more[aria-expanded="false"]');
+  if(more&&clean(more.innerText)==='전체보기'){more.click();expanded=true;}
+  let stable=0,last='';
+  for(let i=0;i<60&&stable<4;i++){
+   await wait();const now=history()?.innerText||'';
+   stable=now&&now===last&&!/불러오는 중|로딩/.test(now)?stable+1:0;last=now;
+  }
+  if(!history()||stable<4)throw Error('경매 내역 로딩 미완료');
+  const {records,rejected}=readAwards(history());
+  if(!records.length)throw Error('확정 낙찰 행을 확인할 수 없음');
+  const before=Object.keys(db.results).length;
+  const counts=new Map();
+  for(const r of records){
+   const key=JSON.stringify(r),n=(counts.get(key)||0)+1;
+   counts.set(key,n);db.results[key+'#'+n]=r;
+  }
+  const kst=new Date(Date.now()+32400000).toISOString(),day=kst.slice(0,10);
+  const visible=[...market().children].filter(e=>!e.matches('.s2-auction-history')).map(e=>e.innerText).join('\n');
+  const detailTables=[...market().querySelectorAll('table')].filter(e=>!e.closest('.s2-auction-history')&&/입찰/.test(e.innerText));
+  for(const table of detailTables){
+   const headers=[...table.querySelectorAll('thead th')].map(e=>clean(e.innerText));
+   const who=headers.findIndex(h=>/^(입찰자|참가자|닉네임|플레이어)$/.test(h));
+   const final=headers.findIndex(h=>/^최종(\s*입찰)?(액|가|금액)?$/.test(h.replace(/\s/g,'')));
+   if(who<0||final<0||+kst.slice(11,13)<21||visible.includes('남은 시간'))continue;
+   const bids=[...table.querySelectorAll('tbody tr')].map(tr=>{
+    const c=tr.cells, name=clean(c[who]?.innerText),price=clean(c[final]?.querySelector('.energy-value')?.textContent||c[final]?.innerText).replace(/[,⚡E\s]/g,'');
+    return name&&/^\d+$/.test(price)&&+price>0?{name,price:+price,raw:tr.innerText}:null;
+   }).filter(Boolean);
+   if(bids.length){
+    const label=table.closest('article,[aria-label$="매물"]')?.getAttribute('aria-label')||table.caption?.innerText||'표 '+detailTables.indexOf(table);
+    db.bids??={};db.bids[day+' '+label]=bids;
+   }
+  }
+  if(+kst.slice(11,13)>=21&&visible.trim()&&!visible.includes('남은 시간')){
+   const raw=visible.trim();
+   if(raw.length>(db.details[day]||'').length)db.details[day]=raw;
+  }
+  const encoded=JSON.stringify(db);
+  if(encoded!==GM_getValue(auctionKey,''))GM_setValue(auctionKey,encoded);
+  if(GM_getValue(auctionKey,'')!==encoded)throw Error('저장 검증 실패');
+  auctionReport('신규 '+(Object.keys(db.results).length-before)+'건 · 제외 '+rejected.length+'건',db);
+ }catch(e){
+  let saved;try{saved=GM_getValue(auctionKey,'');}catch{}
+  let prior;try{prior=JSON.parse(saved);}catch{}
+  if(prior?.results&&prior?.details)auctionReport('갱신 실패 · '+e.message+' · 이전 기록',prior);
+  else window.alert('경매 갱신 실패 · '+e.message);
+ }finally{
+  if(expanded)market()?.querySelector('.s2-auction-history-more[aria-expanded="true"]')?.click();
+  if(opened)market()?.querySelector('button[aria-label="경매장 닫기"]')?.click();
+  auctionBusy=false;btn.textContent='경매 갱신';render();
+ }
+};
+
 q('#du-garage').onclick=async()=>{if(getA().running||getA().chainEnabled)return say('주행 중 차고 갱신 불가');const fleet=window.__duFleet;if(!fleet)return say('차고 분석기 실행 오류');garageRequested=true;notice='';render();try{const result=await fleet.refresh();if(result?.ok===false)notice='차고 갱신 실패 · 상세 사유는 아래 표시';}catch(e){say('갱신 오류: '+String(e?.message||e));}render();};
 q('#du-garage-diagnostic').onclick=async()=>{const f=getF();const snapshot={checkedAtKst:new Date(Date.now()+9*3600000).toISOString().replace('Z','+09:00'),fleetVersion:f.version,garageMessage:f.message,refresh:f.lastRefresh};try{await navigator.clipboard.writeText(JSON.stringify(snapshot,null,2));say('차고 갱신 진단 복사 완료');}catch(e){say('차고 진단 복사 실패: '+String(e?.message||e));}};
 
