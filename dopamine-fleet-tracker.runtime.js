@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.8';
+  const VERSION = '1.0.9';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'GTR':'구레긔','○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -10,6 +10,7 @@
   try { db = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { db = {}; }
   db = Object.assign({version:1,garages:{},snapshots:[],transactions:[],events:[],seen:[],settings:{auto:true}},db);
   db.settings = Object.assign({auto:true},db.settings || {});
+  let auctionBusy=false;
   let selected = 'ㅇ발';
   let message = '차고 팝업을 열고 참가자를 선택해 저장하세요.';
   let lastRefresh={status:'idle',stage:'idle',message:null,results:[]};
@@ -598,7 +599,7 @@
       note('새 서버 상점에서 차량 추적기의 차고 갱신을 실행하세요.');
       return {ok:false,stage:'redirect',message:'새 서버 상점으로 이동'};
     }
-    if(fleetRefreshing||collecting)return {ok:false,stage:'busy',message:'이미 수집 중'};
+    if(auctionBusy||fleetRefreshing||collecting)return {ok:false,stage:'busy',message:'이미 수집 중'};
     if(!ensureGhToken())return done('failed','auth','GitHub 업로드 토큰이 없어 갱신하지 않았습니다');
     pendingQuotaSave=false;
     fleetRefreshing=true;lastRefresh={status:'running',stage:'navigate',message:'차고 갱신 시작',results:[]};
@@ -797,18 +798,223 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
+const auctionKey='du-auctions-v1:'+window.location.host;
+
+function readAwards(history){
+ const records=[], rejected=[];
+ for(const row of history.querySelectorAll('table tbody tr')){
+  const c=row.cells;
+  if(c.length<5){if(c.length>1)rejected.push(clean(row.innerText));continue;}
+  const date=clean(c[0].innerText).match(/^(\d{2}|\d{4})\.(\d\d)\.(\d\d)$/);
+  const item=clean(c[1].querySelector('.s2-auction-vehicle-name')?.textContent||c[1].innerText);
+  const grade=c[1].querySelector('[data-grade]')?.dataset.grade||'기타';
+  const stars=c[1].querySelector('.s2-auction-stars')?.textContent.match(/★/g)?.length||null;
+  const winner=clean(c[2].querySelector('.luck-player-name')?.textContent||c[2].innerText);
+  const amount=clean(c[3].querySelector('.energy-value')?.textContent||c[3].innerText).replace(/,/g,'');
+  if(!date||!item||!winner||/유찰|미정|대기|^[-—]$/.test(winner)||!(/^\d+$/.test(amount)&&+amount>0)){
+   rejected.push(clean(row.innerText));continue;
+  }
+  records.push({day:date[1].padStart(4,'20')+'-'+date[2]+'-'+date[3],item,grade,stars,winner,price:+amount});
+ }
+ return {records,rejected};
+}
+function summarizeAwards(records){
+ const groups=new Map();
+ for(const r of records){
+  const label=(r.day<'2026-12-27'?'종전':'변경 후')+' · '+r.winner+' · '+r.grade+' '+(r.stars?'★'+r.stars:'');
+  if(!groups.has(label))groups.set(label,[]);
+  groups.get(label).push(r.price);
+ }
+ return [...groups].map(([k,v])=>{
+  v.sort((a,b)=>a-b);
+  return k+'  '+v.length+'건 · 중앙 '+(v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2+'E · 최고 '+v[v.length-1]+'E';
+ }).join('\n');
+}
+
+async function syncAuction(db){
+ if(window.location.hostname!=='dopamine-race-server2.jihwan1010.chatgpt.site')throw Error('서버2에서만 지원');
+ const token=localStorage.getItem('dopamine-fleet-github-token-v1')?.trim();
+ if(!token)throw Error('차고 갱신에서 GitHub 인증 필요');
+ const request=(method,body)=>new Promise((resolve,reject)=>{
+  const fail=()=>reject(Error('GitHub 연결 실패'));
+  try{GM_xmlhttpRequest({method,url:'https://api.github.com/repos/tnsdudhaha-ops/dopamine-race-auto/contents/data/latest-auctions.json'+(method==='GET'?'?ref=main&t='+Date.now():''),
+   headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','Cache-Control':'no-cache'},
+   ...(body?{data:JSON.stringify(body)}:{}),timeout:20000,anonymous:true,
+   onerror:fail,onabort:fail,ontimeout:fail,onload:r=>{
+    if(r.status===409)return resolve(null);
+    if(r.status!==200&&r.status!==201)return reject(Error('GitHub HTTP '+r.status));
+    try{resolve(JSON.parse(r.responseText));}catch{fail();}
+   }});}catch{fail();}
+ });
+ const valid=s=>typeof s==='string'&&s.trim()&&s.length<=100&&!/[\r\n<>]|https?:|github_pat_|gh[pousr]_|bearer\s/i.test(s);
+ const money=n=>Number.isSafeInteger(n)&&n>0;
+ const entries=Object.values(db.results).map(({day,item,grade,stars,winner,price})=>{
+  if(!/^\d{4}-\d\d-\d\d$/.test(day)||![item,grade,winner].every(valid)||!money(price)||!(stars===null||money(stars)&&stars<=5))throw Error('낙찰 기록 형식 확인 필요');
+  return {day,item,grade,stars,winner,price};
+ });
+ const groups={};
+ for(const [key,list] of Object.entries(db.bids||{})){
+  if(!valid(key)||!/^20\d\d-\d\d-\d\d .+/.test(key)||!Array.isArray(list))throw Error('입찰표 확인 필요');
+  groups[key]=list.map(({name,price,initial,additional,time})=>{
+   if(!valid(name)||!money(price))throw Error('입찰 데이터 확인 필요');
+   const bid={name,price};
+   if(money(initial))bid.initial=initial;
+   if(Number.isSafeInteger(additional)&&additional>=0)bid.additional=additional;
+   if(typeof time==='string'&&/^\d\d:\d\d(:\d\d)?$/.test(time))bid.time=time;
+   return bid;
+  });
+ }
+ for(let attempt=0;attempt<3;attempt++){
+  const file=await request('GET');
+  if(!file?.sha||file.encoding!=='base64'||!file.content)throw Error('원격 원본 확인 실패');
+  const prev=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+  if(prev?.schema!=='dopamine-auctions-v1'||prev.server!==2||!Array.isArray(prev.results)||!prev.bids||typeof prev.bids!=='object'||Array.isArray(prev.bids))throw Error('원격 형식 불일치');
+  const results=prev.results.slice(),bids={...prev.bids},counts=new Map();
+  const id=r=>JSON.stringify([r.day,r.item,r.grade,r.stars,r.winner,r.price]);
+  for(const r of results)counts.set(id(r),(counts.get(id(r))||0)+1);
+  for(const r of entries){
+   const k=id(r),n=counts.get(k)||0;
+   if(n)counts.set(k,n-1);else results.push(r);
+  }
+  for(const [key,list] of Object.entries(groups)){
+   const names=new Map((bids[key]||[]).map(b=>[b.name,b]));
+   for(const b of list){
+    const old=names.get(b.name);
+    if(!old||b.price>=old.price)names.set(b.name,{...old,...b});
+   }
+   bids[key]=[...names.values()];
+  }
+  if(results.length===prev.results.length&&JSON.stringify(bids)===JSON.stringify(prev.bids))return 'GitHub 동일 · 누적 '+results.length+'건';
+  const raw=new TextEncoder().encode(JSON.stringify({...prev,updatedAt:new Date().toISOString(),results,bids})+'\n');
+  if(raw.length>950000)throw Error('파일 분할 필요');
+  let binary='';for(let i=0;i<raw.length;i+=8192)binary+=String.fromCharCode(...raw.subarray(i,i+8192));
+  const saved=await request('PUT',{branch:'main',sha:file.sha,content:btoa(binary),message:'Sync published auction results (server 2)'});
+  if(!saved)continue;
+  if(!saved.content?.sha||!saved.commit?.sha)throw Error('저장 응답 검증 실패');
+  return 'GitHub 완료 · 누적 '+results.length+'건';
+ }
+ throw Error('동시 갱신 충돌');
+}
+
+function auctionReport(title,db){
+ const dlg=document.createElement('dialog');
+ dlg.style.cssText='background:#142137;color:#fff;border:1px solid #65829e;border-radius:12px;width:min(94vw,480px);max-height:78vh;overflow:auto;padding:14px;font:13px/1.6 system-ui';
+ const add=(tag,s)=>{const el=document.createElement(tag);el.textContent=s;dlg.append(el);return el;};
+ add('strong',title);
+ const rows=Object.values(db.results).sort((a,b)=>b.day.localeCompare(a.day));
+ const data=JSON.stringify({results:rows,bids:db.bids,publicDetails:db.details});
+ const copy=add('button','분석용 복사'),close=add('button','닫기');
+ for(const el of [copy,close]){el.type='button';el.style.cssText='margin:6px;padding:7px;background:#30547e;border:0;border-radius:6px;color:white';}
+ close.onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove();
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(data);copy.textContent='복사 완료';}
+ catch{const area=add('textarea','');area.value=data;area.readOnly=true;copy.after(area);area.select();copy.textContent='길게 눌러 복사';}};
+ add('div','기기 누적 '+rows.length+'건 · 낙찰가 기준 · 패찰자/미입찰 추정 제외');
+ add('div',rows.slice(0,6).map(r=>r.day.slice(5)+' '+r.item+' '+(r.stars?'★'+r.stars:'')+' · '+r.winner+' '+r.price+'E').join('\n')).style.whiteSpace='pre-line';
+ add('hr','');
+ const players=new Map();
+ for(const bids of Object.values(db.bids||{}))for(const {name,price} of bids){
+  const list=players.get(name)||[];list.push(price);players.set(name,list);
+ }
+ add('div',players.size?'공개 최종 입찰 · '+[...players].map(([n,v])=>n+' '+v.length+'건 평균 '+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+'E').join(' / '):'최종 입찰표 미확인');
+ add('hr','');
+ add('div',summarizeAwards(rows)).style.whiteSpace='pre-line';
+ for(const [day,raw] of Object.entries(db.details).sort().reverse().slice(0,3)){
+  const det=add('details','');const s=document.createElement('summary');s.textContent=day+' 공개 화면 원문';det.append(s,document.createTextNode(raw));
+ }
+ document.body.append(dlg);dlg.showModal();
+}
+async function refreshAuction(){
+ if(auctionBusy||fleetRefreshing||collecting||window.__duAuto?.state?.().running||window.__duAuto?.state?.().chainEnabled)return;
+ auctionBusy=true;render();
+ const btn=shadow.getElementById('du-auction');btn.textContent='경매 읽는 중…';
+ const wait=()=>new Promise(r=>setTimeout(r,150));
+ const market=()=>[...document.querySelectorAll('.s2-auction-market')].find(e=>e.getClientRects().length);
+ let opened=false,expanded=false,db;
+ try{
+  db=JSON.parse(GM_getValue(auctionKey,'{"results":{},"details":{}}'));
+  if(!db?.results||!db?.details)throw Error('저장 형식 오류');
+  if(!market()){
+   const entry=[...document.querySelectorAll('button[aria-label="핫딜 경매장 열기"]')].find(e=>e.getClientRects().length);
+   if(!entry)throw Error('핫딜이 보이는 화면에서 다시 눌러줘');
+   entry.click();opened=true;
+  }
+  const history=()=>market()?.querySelector('.s2-auction-history');
+  for(let i=0;i<40&&!history()?.querySelector('tbody tr td:nth-child(5)');i++)await wait();
+  const more=history()?.querySelector('button.s2-auction-history-more[aria-expanded="false"]');
+  if(more&&clean(more.innerText)==='전체보기'){more.click();expanded=true;}
+  let stable=0,last='';
+  for(let i=0;i<60&&stable<4;i++){
+   await wait();const now=history()?.innerText||'';
+   stable=now&&now===last&&!/불러오는 중|로딩/.test(now)?stable+1:0;last=now;
+  }
+  if(!history()||stable<4)throw Error('경매 내역 로딩 미완료');
+  const {records,rejected}=readAwards(history());
+  if(!records.length)throw Error('확정 낙찰 행을 확인할 수 없음');
+  const before=Object.keys(db.results).length;
+  const counts=new Map();
+  for(const r of records){
+   const key=JSON.stringify(r),n=(counts.get(key)||0)+1;
+   counts.set(key,n);db.results[key+'#'+n]=r;
+  }
+  const kst=new Date(Date.now()+32400000).toISOString(),day=kst.slice(0,10);
+  const visible=[...market().children].filter(e=>!e.matches('.s2-auction-history')).map(e=>e.innerText).join('\n');
+  const detailTables=[...market().querySelectorAll('table')].filter(e=>!e.closest('.s2-auction-history')&&/입찰/.test(e.innerText));
+  for(const table of detailTables){
+   const headers=[...table.querySelectorAll('thead th')].map(e=>clean(e.innerText));
+   const who=headers.findIndex(h=>/^(입찰자|참가자|닉네임|플레이어)$/.test(h));
+   const final=headers.findIndex(h=>/^최종(\s*입찰)?(액|가|금액)?$/.test(h.replace(/\s/g,'')));
+   if(who<0||final<0||+kst.slice(11,13)<21||visible.includes('남은 시간'))continue;
+   const bids=[...table.querySelectorAll('tbody tr')].map(tr=>{
+    const c=tr.cells, name=clean(c[who]?.innerText),price=clean(c[final]?.querySelector('.energy-value')?.textContent||c[final]?.innerText).replace(/[,⚡E\s]/g,'');
+    const field=re=>{const cell=c[headers.findIndex(h=>re.test(h.replace(/\s/g,'')))];return clean(cell?.querySelector('.energy-value')?.textContent||cell?.innerText);};
+    const amount=re=>{const s=field(re).replace(/[,⚡E\s+]/g,'');return /^\d+$/.test(s)?Number(s):undefined;};
+    return name&&/^\d+$/.test(price)&&+price>0?{name,price:+price,initial:amount(/^최초입찰(가|액|금액)?$/),additional:amount(/^추가입찰(가|액|금액)?$/),time:field(/^(최종)?입찰(시각|시간)$/),raw:tr.innerText}:null;
+   }).filter(Boolean);
+   if(bids.length){
+    const label=table.closest('article,[aria-label$="매물"]')?.getAttribute('aria-label')||table.caption?.innerText||'표 '+detailTables.indexOf(table);
+    db.bids??={};db.bids[day+' '+label]=bids;
+   }
+  }
+  if(+kst.slice(11,13)>=21&&visible.trim()&&!visible.includes('남은 시간')){
+   const raw=visible.trim();
+   if(raw.length>(db.details[day]||'').length)db.details[day]=raw;
+  }
+  const encoded=JSON.stringify(db);
+  if(encoded!==GM_getValue(auctionKey,''))GM_setValue(auctionKey,encoded);
+  if(GM_getValue(auctionKey,'')!==encoded)throw Error('저장 검증 실패');
+  btn.textContent='GitHub 저장 중…';
+  let state;
+  try{state=await syncAuction(db);}catch(err){
+   state='기기 저장됨 · 업로드 미확인 ('+(/^(GitHub HTTP \d+|차고 갱신에서 GitHub 인증 필요|동시 갱신 충돌|파일 분할 필요|서버2에서만 지원)$/.test(err.message)?err.message:'연결 또는 형식 확인')+') · 경매 갱신으로 재시도';
+  }
+  auctionReport(state+' · 기기 신규 '+(Object.keys(db.results).length-before)+'건 · 제외 '+rejected.length+'건',db);
+ }catch(e){
+  let saved;try{saved=GM_getValue(auctionKey,'');}catch{}
+  let prior;try{prior=JSON.parse(saved);}catch{}
+  if(prior?.results&&prior?.details)auctionReport('갱신 실패 · '+e.message+' · 이전 기록',prior);
+  else window.alert('경매 갱신 실패 · '+e.message);
+ }finally{
+  if(expanded)market()?.querySelector('.s2-auction-history-more[aria-expanded="true"]')?.click();
+  if(opened)market()?.querySelector('button[aria-label="경매장 닫기"]')?.click();
+  auctionBusy=false;btn.textContent='경매 갱신';render();
+ }
+};
+
+
   function render() {
     root.style.setProperty('width','min(230px, calc(100vw - 16px))','important');
-    const busy=fleetRefreshing||collecting;
+    const busy=fleetRefreshing||collecting||auctionBusy;
     const status=String(message||'');
     const shortStatus=status.includes('GitHub 자동 업로드 성공')?'업로드 완료 ✓':
       status.includes('업로드 중')?'GitHub 업로드 중…':
       status.includes('전체 차고 갱신')?status.match(/전체 차고 갱신 \d+\/6[^:]*/)?.[0]||'차고 수집 중…':
       status.includes('오류')||status.includes('실패')||status.includes('보류')||status.includes('미등록')?status:'';
     shadow.innerHTML='<style>:host{all:initial}*{box-sizing:border-box}.wrap{font:12px system-ui,sans-serif;color:#f4f6fa;background:#172334;border:1px solid #71859b;border-radius:9px;box-shadow:0 3px 15px #0008;padding:6px;max-width:230px}button{width:100%;background:#395471;color:#fff;border:1px solid #9aafc4;border-radius:6px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:12px}button:disabled{opacity:.65;cursor:wait}.status{font-size:10px;line-height:1.35;color:#d7e0ee;margin-top:4px;overflow-wrap:anywhere;max-height:62px;overflow:auto}</style>'+
-      '<div class="wrap"><button id="fleet" '+(busy?'disabled':'')+'>🚗 차량 분석기 '+VERSION+' · '+(busy?'갱신 중…':'차량 갱신')+'</button>'+
+      '<div class="wrap"><button id="fleet" '+(busy?'disabled':'')+'>🚗 차량 분석기 '+VERSION+' · '+(fleetRefreshing||collecting?'갱신 중…':'차량 갱신')+'</button>'+
+      '<button type="button" id="du-auction" style="margin-top:5px;background:#205b52" '+(busy?'disabled':'')+'>'+(auctionBusy?'경매 읽는 중…':'경매 갱신')+'</button>'+
       (shortStatus?'<div class="status" title="'+escapeHtml(status)+'">'+escapeHtml(shortStatus)+'</div>':'')+'</div>';
     shadow.getElementById('fleet').onclick=refreshAllGarages;
+    shadow.getElementById('du-auction').onclick=refreshAuction;
   }
   function relocateOverlay() {
     if(window.__duMode){root.style.setProperty('display','none','important');return;}
