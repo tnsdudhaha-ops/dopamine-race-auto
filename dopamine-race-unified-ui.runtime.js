@@ -1,12 +1,12 @@
 // Dopamine Unified UI runtime — loaded from pinned GitHub commit by the stable bootstrap.
 // This file is not a userscript. The bootstrap provides page window and GM upload functions.
-// UI layout: garage-auction-v1.1.0 (2026-12-27). Local auction history; all existing controls and handlers preserved. Manual recorder v0.1.6 unchanged.
+// UI layout: garage-auction-v1.2.0 (2026-12-27). Local auction history; all existing controls and handlers preserved. Manual recorder v0.1.6 unchanged.
 (function () {
 'use strict';
 if(window.__dopamineUnifiedControl?.active)return;
 const autoRoot=document.getElementById('dopamine-auto-v336-ui');
 if(autoRoot)autoRoot.style.setProperty('display','none','important');
-const box=document.createElement('div');box.id='du-integrated';box.dataset.uiLayout='garage-auction-v1.1.0';
+const box=document.createElement('div');box.id='du-integrated';box.dataset.uiLayout='garage-auction-v1.2.0';
 box.innerHTML='<style>'+
 '#du-integrated *{box-sizing:border-box}#du-integrated{font:11px/1.38 system-ui,sans-serif;color:#e9f3ff}'+
 '#du-integrated .panel{width:208px;max-width:calc(100vw - 16px);background:#152337;border:1px solid #667b91;border-radius:10px;padding:7px;box-shadow:0 5px 19px #0009;max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain}'+
@@ -307,6 +307,72 @@ function summarizeAwards(records){
   return k+'  '+v.length+'건 · 중앙 '+(v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2+'E · 최고 '+v[v.length-1]+'E';
  }).join('\n');
 }
+
+async function syncAuction(db){
+ if(location.hostname!=='dopamine-race-server2.jihwan1010.chatgpt.site')throw Error('서버2에서만 지원');
+ const token=localStorage.getItem('dopamine-fleet-github-token-v1')?.trim();
+ if(!token)throw Error('차고 갱신에서 GitHub 인증 필요');
+ const request=(method,body)=>new Promise((resolve,reject)=>{
+  const fail=()=>reject(Error('GitHub 연결 실패'));
+  try{GM_xmlhttpRequest({method,url:'https://api.github.com/repos/tnsdudhaha-ops/dopamine-race-auto/contents/data/latest-auctions.json'+(method==='GET'?'?ref=main&t='+Date.now():''),
+   headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','Cache-Control':'no-cache'},
+   ...(body?{data:JSON.stringify(body)}:{}),timeout:20000,anonymous:true,
+   onerror:fail,onabort:fail,ontimeout:fail,onload:r=>{
+    if(r.status===409)return resolve(null);
+    if(r.status!==200&&r.status!==201)return reject(Error('GitHub HTTP '+r.status));
+    try{resolve(JSON.parse(r.responseText));}catch{fail();}
+   }});}catch{fail();}
+ });
+ const valid=s=>typeof s==='string'&&s.trim()&&s.length<=100&&!/[\r\n<>]|https?:|github_pat_|gh[pousr]_|bearer\s/i.test(s);
+ const money=n=>Number.isSafeInteger(n)&&n>0;
+ const entries=Object.values(db.results).map(({day,item,grade,stars,winner,price})=>{
+  if(!/^\d{4}-\d\d-\d\d$/.test(day)||![item,grade,winner].every(valid)||!money(price)||!(stars===null||money(stars)&&stars<=5))throw Error('낙찰 기록 형식 확인 필요');
+  return {day,item,grade,stars,winner,price};
+ });
+ const groups={};
+ for(const [key,list] of Object.entries(db.bids||{})){
+  if(!valid(key)||!/^20\d\d-\d\d-\d\d .+/.test(key)||!Array.isArray(list))throw Error('입찰표 확인 필요');
+  groups[key]=list.map(({name,price,initial,additional,time})=>{
+   if(!valid(name)||!money(price))throw Error('입찰 데이터 확인 필요');
+   const bid={name,price};
+   if(money(initial))bid.initial=initial;
+   if(Number.isSafeInteger(additional)&&additional>=0)bid.additional=additional;
+   if(typeof time==='string'&&/^\d\d:\d\d(:\d\d)?$/.test(time))bid.time=time;
+   return bid;
+  });
+ }
+ for(let attempt=0;attempt<3;attempt++){
+  const file=await request('GET');
+  if(!file?.sha||file.encoding!=='base64'||!file.content)throw Error('원격 원본 확인 실패');
+  const prev=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+  if(prev?.schema!=='dopamine-auctions-v1'||prev.server!==2||!Array.isArray(prev.results)||!prev.bids||typeof prev.bids!=='object'||Array.isArray(prev.bids))throw Error('원격 형식 불일치');
+  const results=prev.results.slice(),bids={...prev.bids},counts=new Map();
+  const id=r=>JSON.stringify([r.day,r.item,r.grade,r.stars,r.winner,r.price]);
+  for(const r of results)counts.set(id(r),(counts.get(id(r))||0)+1);
+  for(const r of entries){
+   const k=id(r),n=counts.get(k)||0;
+   if(n)counts.set(k,n-1);else results.push(r);
+  }
+  for(const [key,list] of Object.entries(groups)){
+   const names=new Map((bids[key]||[]).map(b=>[b.name,b]));
+   for(const b of list){
+    const old=names.get(b.name);
+    if(!old||b.price>=old.price)names.set(b.name,{...old,...b});
+   }
+   bids[key]=[...names.values()];
+  }
+  if(results.length===prev.results.length&&JSON.stringify(bids)===JSON.stringify(prev.bids))return 'GitHub 동일 · 누적 '+results.length+'건';
+  const raw=new TextEncoder().encode(JSON.stringify({...prev,updatedAt:new Date().toISOString(),results,bids})+'\n');
+  if(raw.length>950000)throw Error('파일 분할 필요');
+  let binary='';for(let i=0;i<raw.length;i+=8192)binary+=String.fromCharCode(...raw.subarray(i,i+8192));
+  const saved=await request('PUT',{branch:'main',sha:file.sha,content:btoa(binary),message:'Sync published auction results (server 2)'});
+  if(!saved)continue;
+  if(!saved.content?.sha||!saved.commit?.sha)throw Error('저장 응답 검증 실패');
+  return 'GitHub 완료 · 누적 '+results.length+'건';
+ }
+ throw Error('동시 갱신 충돌');
+}
+
 function auctionReport(title,db){
  const dlg=document.createElement('dialog');
  dlg.style.cssText='background:#142137;color:#fff;border:1px solid #65829e;border-radius:12px;width:min(94vw,480px);max-height:78vh;overflow:auto;padding:14px;font:13px/1.6 system-ui';
@@ -377,7 +443,9 @@ q('#du-auction').onclick=async()=>{
    if(who<0||final<0||+kst.slice(11,13)<21||visible.includes('남은 시간'))continue;
    const bids=[...table.querySelectorAll('tbody tr')].map(tr=>{
     const c=tr.cells, name=clean(c[who]?.innerText),price=clean(c[final]?.querySelector('.energy-value')?.textContent||c[final]?.innerText).replace(/[,⚡E\s]/g,'');
-    return name&&/^\d+$/.test(price)&&+price>0?{name,price:+price,raw:tr.innerText}:null;
+    const field=re=>{const cell=c[headers.findIndex(h=>re.test(h.replace(/\s/g,'')))];return clean(cell?.querySelector('.energy-value')?.textContent||cell?.innerText);};
+    const amount=re=>{const s=field(re).replace(/[,⚡E\s+]/g,'');return /^\d+$/.test(s)?Number(s):undefined;};
+    return name&&/^\d+$/.test(price)&&+price>0?{name,price:+price,initial:amount(/^최초입찰(가|액|금액)?$/),additional:amount(/^추가입찰(가|액|금액)?$/),time:field(/^(최종)?입찰(시각|시간)$/),raw:tr.innerText}:null;
    }).filter(Boolean);
    if(bids.length){
     const label=table.closest('article,[aria-label$="매물"]')?.getAttribute('aria-label')||table.caption?.innerText||'표 '+detailTables.indexOf(table);
@@ -391,7 +459,12 @@ q('#du-auction').onclick=async()=>{
   const encoded=JSON.stringify(db);
   if(encoded!==GM_getValue(auctionKey,''))GM_setValue(auctionKey,encoded);
   if(GM_getValue(auctionKey,'')!==encoded)throw Error('저장 검증 실패');
-  auctionReport('신규 '+(Object.keys(db.results).length-before)+'건 · 제외 '+rejected.length+'건',db);
+  btn.textContent='GitHub 저장 중…';
+  let state;
+  try{state=await syncAuction(db);}catch(err){
+   state='기기 저장됨 · 업로드 미확인 ('+(/^(GitHub HTTP \d+|차고 갱신에서 GitHub 인증 필요|동시 갱신 충돌|파일 분할 필요|서버2에서만 지원)$/.test(err.message)?err.message:'연결 또는 형식 확인')+') · 경매 갱신으로 재시도';
+  }
+  auctionReport(state+' · 기기 신규 '+(Object.keys(db.results).length-before)+'건 · 제외 '+rejected.length+'건',db);
  }catch(e){
   let saved;try{saved=GM_getValue(auctionKey,'');}catch{}
   let prior;try{prior=JSON.parse(saved);}catch{}
