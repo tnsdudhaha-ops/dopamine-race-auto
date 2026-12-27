@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.10';
+  const VERSION = '1.0.11';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'GTR':'구레긔','○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -1112,7 +1112,7 @@ async function syncAuction(db){
     return {wait,tap,say,home,section,tab,trade,restore,listen,guard,eligible,stopped:()=>cancelled};
   }
   async function energyFeed(nav,day,mode){
-    const news=mode==='news';
+    const news=mode==='news',cutoff=mode==='dealer'?day:energyYesterday(day);
     const scope=()=>eOne(news?'.luck-all-notices-content':'dialog.trade-feed-dialog[open] .luck-all-notices-content');
     let modal=null;
     try{
@@ -1128,7 +1128,7 @@ async function syncAuction(db){
       let rows=read();
       for(let i=0;i<12;i++){
         if(rows.some(r=>!r.stamp))throw Error('timestamp');
-        if(!rows.length||rows.some(r=>r.stamp.day<day))break;
+        if(!rows.length||rows.some(r=>r.stamp.day<cutoff))break;
         const more=eList('.luck-all-notices-end button',scope()).find(b=>eText(b)==='더 보기');
         if(!more)break;
         if(i===11)throw Error('pageLimit');
@@ -1173,13 +1173,17 @@ async function syncAuction(db){
         out.offers=energyOrders(columns.find(c=>!c.matches('.sales-buy-orders')),'offers');
       }
     });
-    await step('거래 완료',async()=>{await nav.trade('장터');out.trades=energySales(await energyFeed(nav,day,'trades'),day,'trades');});
+    await step('거래 완료',async()=>{await nav.trade('장터');const feed=await energyFeed(nav,day,'trades');
+      const prev=energySales(feed,energyYesterday(day),'trades');
+      out.trades={...energySales(feed,day,'trades'),previousRows:prev.rows,previousOK:prev.ok};});
     await step('딜러',async()=>{await nav.trade('딜러 매입');out.dealer=energySales(await energyFeed(nav,day,'dealer'),day,'dealer');});
     await step('내역 · 기기 전용',async()=>{
       await nav.tab('내 이용 내역');await nav.wait(()=>eOne('#shop-content article.shop-entry'));
       local=energyLocal(day);
     });
-    await step('출고·예측',async()=>{Object.assign(out,energyNews(await energyFeed(nav,day,'news'),day,prices));});
+    await step('출고·예측',async()=>{const feed=await energyFeed(nav,day,'news'),prev=energyNews(feed,energyYesterday(day),prices);
+      Object.assign(out,energyNews(feed,day,prices));
+      for(const k of ['predictions','rewards'])Object.assign(out[k],{previousRows:prev[k].rows,previousOK:prev[k].ok});});
     await step('보급 기준',async()=>{
       await nav.section('차고');await nav.wait(()=>eList('.garage-reward-guide').length>=3);
       out.missions=energyMissions(day);
@@ -1257,6 +1261,10 @@ async function syncAuction(db){
         const replace=lastSuccessAt&&newer(lastSuccessAt,p.lastSuccessAt);
         out.lastSuccessAt=replace?lastSuccessAt:p.lastSuccessAt||null;
         out.rows=latest.has(name)?(replace?s.rows:p.rows):union(p.rows,s.rows);
+        if(p.previousRows||s.previousRows){
+          out.previousRows=union(p.previousRows||[],s.previousRows||[]);
+          out.previousOK=out.previousOK??p.previousOK??false;
+        }
         if(name==='requests'||name==='offers'||name==='sprint'){
           // Keep observation changes, never infer a cancellation or receipt from disappearance.
           const history=[...(p.history||[]),...(s.history||[])];
@@ -1314,6 +1322,9 @@ async function syncAuction(db){
         const before=JSON.stringify(data.days);
         for(const [day,d] of Object.entries(outbox))merge(data.days,day,d);
         const keys=Object.keys(data.days).sort();
+        forecastEnergy(data.days,snapshot.day);
+        const today=data.days[snapshot.day];
+        snapshot.forecast=today.forecast;snapshot.comparison=today.comparison;
         const changed=before!==JSON.stringify(data.days);
         if(changed){
           data.updatedAt=new Date().toISOString();
@@ -1342,6 +1353,84 @@ async function syncAuction(db){
     }
   }
 
+  function energyYesterday(day){
+    return new Date(Date.parse(day+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+  }
+
+  function forecastEnergy(days,day){
+    const d=days[day],s=d.sources,prev=energyYesterday(day),y=days[prev],ys=y?.sources||{};
+    const balances=s.balances?.rows||[],valid=b=>Number.isSafeInteger(b.energy)&&b.energy>=0&&b.user;
+    if(!s.balances?.ok||balances.length!==6||new Set(balances.map(valid)).size!==6||!balances.every(valid))return;
+    const kst=t=>new Date(Date.parse(t)+32400000).toISOString();
+    const prior=y?.forecast;
+    // Compare only a saved prediction. Never reconstruct yesterday from today's feed.
+    if(prior?.version===1&&kst(prior.at).slice(0,10)===prev){
+      d.comparison={day:prev,at:prior.at,rows:balances.flatMap(({user,energy})=>{
+        const f=prior.rows.find(r=>r.user===user);
+        if(!f)return [];
+        return [{user,actual:energy,estimate:f.gap?null:f.estimate,error:f.gap?null:energy-f.estimate,
+          baselineError:energy-f.baseline,learn:kst(prior.at).slice(11,13)>='21'&&!f.unknown&&!f.gap&&!prior.partial}];
+      })};
+    }
+    const rows=k=>s[k]?.rows||[],sum=(list,key)=>list.reduce((n,r)=>n+(r[key]??0),0);
+    const past=k=>s[k]?.previousRows??ys[k]?.rows??d.previousEvidence?.[k]??[];
+    const partial=['draws','dealer','trades','auctions','predictions','rewards','missions'].some(k=>!s[k]?.ok)
+      ||['trades','predictions','rewards'].some(k=>!(s[k]?.previousOK??ys[k]?.ok));
+    if(partial&&d.forecast&&!d.forecast.partial)return;
+    const history=Object.keys(days).filter(k=>k<=day).sort().reverse().map(k=>days[k].comparison).filter(Boolean);
+    const daily=rows('missions').find(r=>r.type==='daily');
+    const estimates=balances.map(({user,energy})=>{
+      const mine=k=>rows(k).filter(r=>r.user===user);
+      let fixed=energy+sum(mine('dealer'),'amount')-sum(mine('auctions'),'price'),unknown=0,carry=0,optional=0,buy=0;
+      for(const r of mine('draws')){
+        const cost=r.actualCost??r.estimatedCost;
+        if(cost==null)unknown++;else fixed-=cost;
+      }
+      if(s.sprint?.settled&&s.sprint.paidDay===day)fixed+=sum(mine('sprint'),'energy');
+      if(daily?.base!=null)optional+=daily.base;
+      const laps=ys.timeAttack;
+      if(daily?.plusTimeAttack&&laps?.ok){
+        optional+=sum(laps.rows.filter(r=>r.user===user),'ifHeldAtMidnight');
+        if(laps.fastest===user)optional+=laps.fastestIfHeld||0;
+      }
+      if(daily?.plusTimeAttack&&(!laps?.ok||laps.rows.some(r=>r.ifHeldAtMidnight==null)))unknown++;
+      for(const old of [true,false]){
+        const list=k=>old?past(k):rows(k);
+        const credit=(value,received)=>{
+          if(old&&received===true)return;
+          if(!Number.isFinite(value)){unknown++;return;}
+          if(old)carry+=value;
+          else if(received===true)fixed+=value;
+          else optional+=value;
+        };
+        for(const t of list('trades')){
+          if(t.seller===user)credit(t.estimatedSellerNet,t.payoutConfirmed);
+          if(!old&&t.buyer===user){
+            if(t.escrowUsed===false)fixed-=t.price;
+            else if(t.escrowUsed==null)buy+=t.price;
+          }
+        }
+        for(const p of list('predictions'))if(p.hits?.includes(user)){
+          const event=(old?(y?.matchEstimates??d.previousEvidence?.matchEstimates):d.matchEstimates)?.find(m=>m.time===p.time&&m.league===p.league);
+          credit(p.payout??event?.amount,p.received);
+        }
+        for(const r of list('rewards'))if(r.players?.includes(user)&&!['일일','타임어택','스프린트','매각','거래'].includes(r.category)){
+          if(r.players.length===1&&r.listedAmount>0)credit(r.listedAmount,r.received);
+          else unknown++;
+        }
+      }
+      const lo=Math.max(0,fixed-buy),hi=Math.max(0,fixed+optional+carry),gap=Math.max(0,-fixed-optional-carry);
+      const baseline=Math.round((lo+hi)/2);
+      const errors=history.map(c=>c.rows.find(e=>e.user===user&&e.learn)?.baselineError)
+        .filter(Number.isFinite).slice(0,7).sort((a,b)=>a-b);
+      const n=errors.length,median=n>=3?(errors[(n-1)>>1]+errors[n>>1])/2:0;
+      const offset=Math.max(-20,Math.min(20,Math.round(median/2)));
+      return {user,fixed,carry,optional,buy,lo,hi,gap,unknown,baseline,samples:n,offset,estimate:gap?null:Math.max(0,baseline+offset)};
+    });
+    d.forecast={version:1,at:d.observedAt,partial,rows:estimates};
+  }
+
+
 function showEnergy(add,result){
  if(!result)return;
  add('hr','');add('strong',result.status);
@@ -1357,6 +1446,19 @@ function showEnergy(add,result){
  const summary=document.createElement('div');summary.style.whiteSpace='pre-line';
  summary.textContent=USERS.map(u=>u+'  '+['balances:energy','dealer:amount','draws:estimatedCost','requests:escrow'].map(p=>{const [k,v]=p.split(':');return display(totals(k,u,v));}).join(' / ')).join('\n');
  det.append(summary);
+ const {forecast:f,comparison:c}=result.snapshot;
+ if(f){
+   const clock=new Date(Date.parse(f.at)+32400000).toISOString().slice(11,16);
+   add('strong',clock+' 추정 E · 전날 수령 가능액'+(f.partial?' · 일부 누락':''));
+   add('div',f.rows.map(r=>r.user+'  '+(r.gap?'산정 보류':r.estimate+'E')+' · 이월 0~'+r.carry+
+     (r.gap?' · 추가 필요 ≥'+r.gap+'E':' · 시나리오 '+r.lo+'~'+r.hi)+(r.unknown?' · 금액 미상 '+r.unknown+'건':'')+
+     (r.offset?' · 보정 '+(r.offset>0?'+':'')+r.offset:'')).join('\n')).style.whiteSpace='pre-line';
+   add('div','수령 여부는 추정 · 미공개 수입과 지출에 따라 달라짐');
+ }
+ if(c){
+   add('strong',c.day+' 추정 → 오늘 0시 실제 (차이 E)');
+   add('div',c.rows.map(r=>r.user+'  '+(r.estimate??'보류')+' → '+r.actual+(r.error==null?'':' ('+(r.error>0?'+':'')+r.error+')')).join('\n')).style.whiteSpace='pre-line';
+ }else add('div','전날 추정 또는 자정 잔액 미확인 · 비교 대기');
  add('div','장터 '+(s.trades.ok?s.trades.rows.length:'?')+'건 · 승부예측 '+(s.predictions.ok?s.predictions.rows.length:'?')+'건 · 보상 수령 미확인');
  add('div','현재 예치액·진행 순위·직전 스프린트는 오늘 잔액에 합산하지 않음');
  add('div',result.local);
