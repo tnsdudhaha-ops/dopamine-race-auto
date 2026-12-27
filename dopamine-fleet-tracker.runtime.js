@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.11';
+  const VERSION = '1.0.12';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'GTR':'구레긔','○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -801,8 +801,9 @@
 const auctionKey='du-auctions-v1:'+window.location.host;
 
 function readAwards(history){
- const records=[], rejected=[];
+ const records=[], rejected=[],links=[];
  for(const row of history.querySelectorAll('table tbody tr')){
+  if(history.contains(row.closest('table').parentElement.closest('table')))continue;
   const c=row.cells;
   if(c.length<5){if(c.length>1)rejected.push(clean(row.innerText));continue;}
   const date=clean(c[0].innerText).match(/^(\d{2}|\d{4})\.(\d\d)\.(\d\d)$/);
@@ -815,9 +816,82 @@ function readAwards(history){
    rejected.push(clean(row.innerText));continue;
   }
   records.push({day:date[1].padStart(4,'20')+'-'+date[2]+'-'+date[3],item,grade,stars,winner,price:+amount});
+  links.push({record:records[records.length-1],row});
  }
- return {records,rejected};
+ return {records,rejected,links};
 }
+function bidLabel(r){return r.day+' '+r.item+' '+r.grade+' ★'+r.stars;}
+function bidToggle(row){
+ return [...row.querySelectorAll('button')].find(b=>b.closest('tr')===row&&
+   /^입찰내역(보기|접기)$/.test(clean(b.innerText).replace(/\s/g,'')));
+}
+function settledBids(row,r){
+ const next=row.nextElementSibling;
+ const tables=[...row.querySelectorAll('table')];
+ if(next?.cells?.length===1)tables.push(...next.querySelectorAll('table'));
+ for(const t of tables){
+  const head=[...t.rows[0]?.cells||[]].map(c=>clean(c.innerText).replace(/\s/g,'').replace(/(금액|가|액)$/,''));
+  const idx=['입찰자','최초입찰','추가입찰','최종입찰'].map(k=>head.indexOf(k));
+  if(idx.includes(-1))continue;
+  const bids=[],seen=new Set();
+  for(const tr of [...t.rows].slice(1)){
+   const [person,start,extra,end]=idx.map(i=>tr.cells[i]);
+   if(!end)return null;
+   const name=clean(person.querySelector('.luck-player-name')?.textContent||person.innerText);
+   const amount=cell=>{
+    const v=clean(cell.querySelector('.energy-value')?.textContent||cell.innerText).replace(/낙찰|[,⚡️E+\s]/g,'');
+    return /^\d+$/.test(v)?Number(v):NaN;
+   };
+   const initial=amount(start),price=amount(end),additional=/^[-–—−]$/.test(clean(extra.innerText))?0:amount(extra);
+   if(!eName(name)||seen.has(who(name))||![price,initial,additional].every(Number.isSafeInteger)||
+      initial<1||initial+additional!==price||price>r.price)return null;
+   seen.add(who(name));
+   const bid={name,price,initial,additional};
+   const time=clean(tr.cells[head.findIndex(h=>/^(최종)?입찰(시각|시간)$/.test(h))]?.innerText);
+   if(/^\d\d:\d\d(:\d\d)?$/.test(time))bid.time=time;
+   bids.push(bid);
+  }
+  if(bids.some(b=>who(b.name)===who(r.winner)&&b.price===r.price))return bids;
+ }
+ return null;
+}
+async function collectSettledBids(history,nav,wait,db){
+ const candidates=readAwards(history()).links.filter(({row})=>bidToggle(row));
+ let found=0,missed=0;
+ for(const {record:r} of candidates){
+  nav.guard();
+  const key=bidLabel(r);
+  const current=()=>{
+   const matches=readAwards(history()).links.filter(x=>bidLabel(x.record)===key);
+   return matches.length===1?matches[0].row:null;
+  };
+  const row=current(),button=row&&bidToggle(row);
+  if(!button||!r.stars){missed++;continue;}
+  const open=clean(button.innerText).endsWith('보기');
+  try{
+   if(open)nav.tap(button);
+   let last='',verified;
+   for(let i=0;i<16;i++){
+    await wait();
+    const active=current(),list=active&&settledBids(active,r);
+    if(list&&JSON.stringify(list)===last){verified=list;break;}
+    last=list?JSON.stringify(list):'';
+   }
+   if(!verified){missed++;continue;}
+   db.bids??={};
+   db.bids[key]=verified;
+   found++;
+  }catch{nav.guard();missed++;}
+  finally{
+   if(open&&!nav.stopped()){
+    const active=current(),close=active&&bidToggle(active);
+    if(close&&clean(close.innerText).endsWith('접기')){nav.tap(close);await wait();}
+   }
+  }
+ }
+ return {found,missed};
+}
+
 function summarizeAwards(records){
  const groups=new Map();
  for(const r of records){
@@ -1324,6 +1398,7 @@ async function syncAuction(db){
         const keys=Object.keys(data.days).sort();
         forecastEnergy(data.days,snapshot.day);
         const today=data.days[snapshot.day];
+        today.trackerVersion=VERSION;
         snapshot.forecast=today.forecast;snapshot.comparison=today.comparison;
         const changed=before!==JSON.stringify(data.days);
         if(changed){
@@ -1374,9 +1449,10 @@ async function syncAuction(db){
     }
     const rows=k=>s[k]?.rows||[],sum=(list,key)=>list.reduce((n,r)=>n+(r[key]??0),0);
     const past=k=>s[k]?.previousRows??ys[k]?.rows??d.previousEvidence?.[k]??[];
+    // Keep partial forecasts current after settlement, but exclude them from learning.
     const partial=['draws','dealer','trades','auctions','predictions','rewards','missions'].some(k=>!s[k]?.ok)
       ||['trades','predictions','rewards'].some(k=>!(s[k]?.previousOK??ys[k]?.ok));
-    if(partial&&d.forecast&&!d.forecast.partial)return;
+    if(partial&&d.forecast&&!d.forecast.partial&&d.forecast.at===d.observedAt)return;
     const history=Object.keys(days).filter(k=>k<=day).sort().reverse().map(k=>days[k].comparison).filter(Boolean);
     const daily=rows('missions').find(r=>r.type==='daily');
     const estimates=balances.map(({user,energy})=>{
@@ -1516,6 +1592,7 @@ async function readAuctionPanel(nav){
   if(!history()||stable<4)throw Error('경매 내역 로딩 미완료');
   const {records,rejected}=readAwards(history());
   if(!records.length)throw Error('확정 낙찰 행을 확인할 수 없음');
+  const details=await collectSettledBids(history,nav,wait,db);
   const before=Object.keys(db.results).length;
   const counts=new Map();
   for(const r of records){
@@ -1548,7 +1625,7 @@ async function readAuctionPanel(nav){
   const encoded=JSON.stringify(db);
   if(encoded!==GM_getValue(auctionKey,''))GM_setValue(auctionKey,encoded);
   if(GM_getValue(auctionKey,'')!==encoded)throw Error('저장 검증 실패');
-  return {db,records,added:Object.keys(db.results).length-before,excluded:rejected.length};
+  return {db,records,details,added:Object.keys(db.results).length-before,excluded:rejected.length};
  }finally{
   if(!nav.stopped()){
    if(expanded)market()?.querySelector('.s2-auction-history-more[aria-expanded="true"]')?.click();
@@ -1587,6 +1664,7 @@ async function refreshAuction(){
   if(report){
    try{state=await syncAuction(report.db);}
    catch(err){state='경매 기기 저장 · '+(/^(GitHub HTTP \d+|차고 갱신에서 GitHub 인증 필요|동시 갱신 충돌|파일 분할 필요|서버2에서만 지원)$/.test(err.message)?err.message:'업로드 미확인')+' · 재시도 필요';}
+   state+=' · 입찰 내역 '+report.details.found+'표 확인 · '+report.details.missed+'표 미확인';
    state+=' · 기기 신규 '+report.added+'건 · 제외 '+report.excluded+'건';
   }
   if(energy){
