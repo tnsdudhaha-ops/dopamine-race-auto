@@ -1,17 +1,17 @@
 {
   "schema": "dopamine-race-garages-ai-v1",
-  "generatedAt": "2026-12-28T17:44:42.473Z",
-  "generatedAtKst": "2026-12-29T02:44:42.473+09:00",
+  "generatedAt": "2026-12-29T12:04:43.278Z",
+  "generatedAtKst": "2026-12-29T21:04:43.278+09:00",
   "timeZone": "Asia/Seoul",
   "source": "도파민레이스 차량 추적기",
   "trackerVersion": "1.0.12",
   "participants": [
     {
       "user": "ㅇ발",
-      "updatedAt": "2026-12-28T17:44:34.489Z",
-      "updatedAtKst": "2026-12-29T02:44:34.489+09:00",
-      "modelCount": 18,
-      "vehicleCount": 21,
+      "updatedAt": "2026-12-29T12:04:35.110Z",
+      "updatedAtKst": "2026-12-29T21:04:35.110+09:00",
+      "modelCount": 19,
+      "vehicleCount": 22,
       "vehicles": [
         {
           "grade": "SSR",
@@ -50,12 +50,14 @@
             "SR",
             "차량 등급 SR"
           ],
-          "maxStars": 3,
+          "maxStars": 5,
           "quantity": 1,
           "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
+          "star5Count": 1,
+          "ersBonuses": [
+            null
+          ],
+          "ersStatus": "not-visible",
           "ersEvidence": []
         },
         {
@@ -66,6 +68,21 @@
             "차량 등급 SR"
           ],
           "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "테슬라 모델 S",
+          "gradeEvidence": [
+            "SR",
+            "차량 등급 SR"
+          ],
+          "maxStars": 2,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -313,9 +330,9 @@
     },
     {
       "user": "구레긔",
-      "updatedAt": "2026-12-28T17:44:36.052Z",
-      "updatedAtKst": "2026-12-29T02:44:36.052+09:00",
-      "modelCount": 17,
+      "updatedAt": "2026-12-29T12:04:36.510Z",
+      "updatedAtKst": "2026-12-29T21:04:36.510+09:00",
+      "modelCount": 15,
       "vehicleCount": 21,
       "vehicles": [
         {
@@ -352,12 +369,12 @@
         },
         {
           "grade": "SR",
-          "model": "현대 아이오닉 6 N",
+          "model": "현대 제네시스 쿠페",
           "gradeEvidence": [
             "SR",
             "차량 등급 SR"
           ],
-          "maxStars": 1,
+          "maxStars": 2,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -415,21 +432,6 @@
             null
           ],
           "ersStatus": "not-visible",
-          "ersEvidence": []
-        },
-        {
-          "grade": "S",
-          "model": "제네시스 G70",
-          "gradeEvidence": [
-            "S",
-            "차량 등급 S"
-          ],
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
           "ersEvidence": []
         },
         {
@@ -514,28 +516,13 @@
         },
         {
           "grade": "R",
-          "model": "쉐보레 스파크",
-          "gradeEvidence": [
-            "R",
-            "차량 등급 R"
-          ],
-          "maxStars": 1,
-          "quantity": 1,
-          "starBreakdown": [],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
-          "ersEvidence": []
-        },
-        {
-          "grade": "R",
           "model": "폭스바겐 폴로",
           "gradeEvidence": [
             "R",
             "차량 등급 R"
           ],
           "maxStars": 2,
-          "quantity": 4,
+          "quantity": 6,
           "starBreakdown": [
             {
               "stars": 2,
@@ -543,7 +530,7 @@
             },
             {
               "stars": 1,
-              "qty": 2
+              "qty": 4
             }
           ],
           "star5Count": 0,
@@ -602,11 +589,26 @@
     },
     {
       "user": "피콜로",
-      "updatedAt": "2026-12-28T17:44:39.135Z",
-      "updatedAtKst": "2026-12-29T02:44:39.135+09:00",
-      "modelCount": 18,
-      "vehicleCount": 31,
+      "updatedAt": "2026-12-29T12:04:39.607Z",
+      "updatedAtKst": "2026-12-29T21:04:39.607+09:00",
+      "modelCount": 19,
+      "vehicleCount": 32,
       "vehicles": [
+        {
+          "grade": "SSR",
+          "model": "아우디 R8",
+          "gradeEvidence": [
+            "SSR",
+            "차량 등급 SSR"
+          ],
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
         {
           "grade": "SSR",
           "model": "포르쉐 911",
@@ -629,14 +631,9 @@
             "SR",
             "차량 등급 SR"
           ],
-          "maxStars": 1,
-          "quantity": 4,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 4
-            }
-          ],
+          "maxStars": 4,
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -690,8 +687,17 @@
             "차량 등급 SR"
           ],
           "maxStars": 2,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 2,
+              "qty": 1
+            },
+            {
+              "stars": 1,
+              "qty": 1
+            }
+          ],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -856,8 +862,17 @@
             "차량 등급 R"
           ],
           "maxStars": 5,
-          "quantity": 1,
-          "starBreakdown": [],
+          "quantity": 2,
+          "starBreakdown": [
+            {
+              "stars": 5,
+              "qty": 1
+            },
+            {
+              "stars": 2,
+              "qty": 1
+            }
+          ],
           "star5Count": 1,
           "ersBonuses": [
             null
@@ -873,11 +888,11 @@
             "차량 등급 R"
           ],
           "maxStars": 1,
-          "quantity": 2,
+          "quantity": 3,
           "starBreakdown": [
             {
               "stars": 1,
-              "qty": 2
+              "qty": 3
             }
           ],
           "star5Count": 0,
@@ -946,8 +961,8 @@
     },
     {
       "user": "ㅇ샘",
-      "updatedAt": "2026-12-28T17:44:37.428Z",
-      "updatedAtKst": "2026-12-29T02:44:37.428+09:00",
+      "updatedAt": "2026-12-29T12:04:37.850Z",
+      "updatedAtKst": "2026-12-29T21:04:37.850+09:00",
       "modelCount": 7,
       "vehicleCount": 8,
       "vehicles": [
@@ -1072,9 +1087,9 @@
     },
     {
       "user": "영감",
-      "updatedAt": "2026-12-28T17:44:40.693Z",
-      "updatedAtKst": "2026-12-29T02:44:40.693+09:00",
-      "modelCount": 12,
+      "updatedAt": "2026-12-29T12:04:41.182Z",
+      "updatedAtKst": "2026-12-29T21:04:41.182+09:00",
+      "modelCount": 14,
       "vehicleCount": 14,
       "vehicles": [
         {
@@ -1094,7 +1109,22 @@
         },
         {
           "grade": "SR",
-          "model": "쉐보레 카마로 SS",
+          "model": "토요타 수프라",
+          "gradeEvidence": [
+            "SR",
+            "차량 등급 SR"
+          ],
+          "maxStars": 4,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "SR",
+          "model": "포르쉐 718",
           "gradeEvidence": [
             "SR",
             "차량 등급 SR"
@@ -1109,19 +1139,14 @@
         },
         {
           "grade": "SR",
-          "model": "토요타 수프라",
+          "model": "현대 제네시스 쿠페",
           "gradeEvidence": [
             "SR",
             "차량 등급 SR"
           ],
           "maxStars": 1,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 1,
-              "qty": 2
-            }
-          ],
+          "quantity": 1,
+          "starBreakdown": [],
           "star5Count": 0,
           "ersBonuses": [],
           "ersStatus": "not-applicable",
@@ -1208,6 +1233,21 @@
         },
         {
           "grade": "R",
+          "model": "기아 레이 EV",
+          "gradeEvidence": [
+            "R",
+            "차량 등급 R"
+          ],
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
           "model": "기아 엘란",
           "hiddenR": true,
           "variant": "hidden",
@@ -1230,26 +1270,19 @@
             "R",
             "차량 등급 R"
           ],
-          "maxStars": 3,
-          "quantity": 2,
-          "starBreakdown": [
-            {
-              "stars": 3,
-              "qty": 1
-            },
-            {
-              "stars": 2,
-              "qty": 1
-            }
+          "maxStars": 5,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 1,
+          "ersBonuses": [
+            null
           ],
-          "star5Count": 0,
-          "ersBonuses": [],
-          "ersStatus": "not-applicable",
+          "ersStatus": "not-visible",
           "ersEvidence": []
         },
         {
           "grade": "R",
-          "model": "두산 굴삭기",
+          "model": "현대 포터",
           "gradeEvidence": [
             "R",
             "차량 등급 R"
@@ -1282,10 +1315,10 @@
     },
     {
       "user": "톩끼",
-      "updatedAt": "2026-12-28T17:44:42.117Z",
-      "updatedAtKst": "2026-12-29T02:44:42.117+09:00",
-      "modelCount": 10,
-      "vehicleCount": 14,
+      "updatedAt": "2026-12-29T12:04:42.921Z",
+      "updatedAtKst": "2026-12-29T21:04:42.921+09:00",
+      "modelCount": 11,
+      "vehicleCount": 16,
       "vehicles": [
         {
           "grade": "SSR",
@@ -1304,12 +1337,12 @@
         },
         {
           "grade": "SR",
-          "model": "아우디 RS6 아반트",
+          "model": "쉐보레 카마로 SS",
           "gradeEvidence": [
             "SR",
             "차량 등급 SR"
           ],
-          "maxStars": 3,
+          "maxStars": 1,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -1319,12 +1352,12 @@
         },
         {
           "grade": "SR",
-          "model": "토요타 수프라",
+          "model": "아우디 RS6 아반트",
           "gradeEvidence": [
             "SR",
             "차량 등급 SR"
           ],
-          "maxStars": 1,
+          "maxStars": 3,
           "quantity": 1,
           "starBreakdown": [],
           "star5Count": 0,
@@ -1411,11 +1444,11 @@
             "차량 등급 R"
           ],
           "maxStars": 1,
-          "quantity": 3,
+          "quantity": 4,
           "starBreakdown": [
             {
               "stars": 1,
-              "qty": 3
+              "qty": 4
             }
           ],
           "star5Count": 0,
@@ -1430,6 +1463,21 @@
           "gradeEvidence": [
             "R",
             "히든 R 등급"
+          ],
+          "maxStars": 1,
+          "quantity": 1,
+          "starBreakdown": [],
+          "star5Count": 0,
+          "ersBonuses": [],
+          "ersStatus": "not-applicable",
+          "ersEvidence": []
+        },
+        {
+          "grade": "R",
+          "model": "쉐보레 스파크",
+          "gradeEvidence": [
+            "R",
+            "차량 등급 R"
           ],
           "maxStars": 1,
           "quantity": 1,
@@ -1665,7 +1713,7 @@
         "model": "기아 레이 EV",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1677,7 +1725,7 @@
         "variant": "hidden",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-25T01:36:37.673Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1688,7 +1736,7 @@
         "model": "대우 다마스",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:23.290Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1699,7 +1747,7 @@
         "model": "대우 티코",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1710,7 +1758,7 @@
         "model": "두산 굴삭기",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1722,7 +1770,7 @@
         "variant": "hidden",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:33.279Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1733,7 +1781,7 @@
         "model": "쉐보레 스파크",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1745,7 +1793,7 @@
         "variant": "hidden",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:36.108Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1757,7 +1805,7 @@
         "variant": "hidden",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:31.868Z",
-        "lastSeenAt": "2026-12-28T17:44:34.489Z",
+        "lastSeenAt": "2026-12-29T12:04:35.110Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1769,7 +1817,7 @@
         "variant": "hidden",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:34.669Z",
-        "lastSeenAt": "2026-12-28T17:44:37.428Z",
+        "lastSeenAt": "2026-12-29T12:04:37.850Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1780,7 +1828,7 @@
         "model": "폭스바겐 폴로",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1792,7 +1840,7 @@
         "variant": "hidden",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-27T00:19:03.083Z",
-        "lastSeenAt": "2026-12-28T17:44:36.052Z",
+        "lastSeenAt": "2026-12-29T12:04:36.510Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1803,7 +1851,7 @@
         "model": "현대 캐스퍼",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1814,7 +1862,7 @@
         "model": "현대 포터",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "R",
           "차량 등급 R"
@@ -1826,7 +1874,7 @@
         "variant": "hidden",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:37.673Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "R",
           "히든 R 등급"
@@ -1837,7 +1885,7 @@
         "model": "기아 스팅어",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:21.108Z",
-        "lastSeenAt": "2026-12-28T17:44:36.052Z",
+        "lastSeenAt": "2026-12-29T12:04:36.510Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1848,7 +1896,7 @@
         "model": "기아 K5",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-25T01:36:37.673Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1859,7 +1907,7 @@
         "model": "볼보 XC40",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:21.924Z",
-        "lastSeenAt": "2026-12-28T17:44:37.428Z",
+        "lastSeenAt": "2026-12-29T12:04:37.850Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1870,7 +1918,7 @@
         "model": "쉐보레 말리부",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:24.636Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1881,7 +1929,7 @@
         "model": "쉐보레 콜로라도",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:36.052Z",
+        "lastSeenAt": "2026-12-29T12:04:36.510Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1892,7 +1940,7 @@
         "model": "제네시스 G70",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:21.108Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1903,7 +1951,7 @@
         "model": "캐터필러 덤프",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:36.108Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1914,7 +1962,7 @@
         "model": "토요타 GR86",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:34.489Z",
+        "lastSeenAt": "2026-12-29T12:04:35.110Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1925,7 +1973,7 @@
         "model": "현대 싼타페",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:21.108Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1936,7 +1984,7 @@
         "model": "현대 쏘나타",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:24.636Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1958,7 +2006,7 @@
         "model": "현대 아이오닉 5",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-25T01:36:31.868Z",
-        "lastSeenAt": "2026-12-28T17:44:34.489Z",
+        "lastSeenAt": "2026-12-29T12:04:35.110Z",
         "gradeEvidence": [
           "S",
           "차량 등급 S"
@@ -1969,7 +2017,7 @@
         "model": "벤츠 G바겐",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:23.290Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -1980,7 +2028,7 @@
         "model": "쉐보레 카마로 SS",
         "status": "observed-only",
         "firstSeenAt": "2026-12-25T01:36:33.279Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -1999,7 +2047,7 @@
         "model": "아우디 RS6 아반트",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:21.924Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2010,7 +2058,18 @@
         "model": "캐터필러 불도저",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
+        "gradeEvidence": [
+          "SR",
+          "차량 등급 SR"
+        ]
+      },
+      {
+        "grade": "SR",
+        "model": "테슬라 모델 S",
+        "status": "official-baseline",
+        "firstSeenAt": "2026-12-29T12:04:35.110Z",
+        "lastSeenAt": "2026-12-29T12:04:35.110Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2021,7 +2080,7 @@
         "model": "테슬라 사이버트럭",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:26.004Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2032,7 +2091,7 @@
         "model": "토요타 수프라",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:24.636Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2043,7 +2102,7 @@
         "model": "포드 머스탱 GT",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:26.004Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2054,7 +2113,7 @@
         "model": "포르쉐 718",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2065,7 +2124,7 @@
         "model": "현대 아이오닉 6 N",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2076,7 +2135,7 @@
         "model": "현대 제네시스 쿠페",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:26.004Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2087,7 +2146,7 @@
         "model": "BMW M3",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:24.636Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2098,7 +2157,7 @@
         "model": "BMW M4",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:26.004Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
         "gradeEvidence": [
           "SR",
           "차량 등급 SR"
@@ -2109,7 +2168,18 @@
         "model": "닛산 GT-R R35",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:19.766Z",
-        "lastSeenAt": "2026-12-28T17:44:42.117Z",
+        "lastSeenAt": "2026-12-29T12:04:42.921Z",
+        "gradeEvidence": [
+          "SSR",
+          "차량 등급 SSR"
+        ]
+      },
+      {
+        "grade": "SSR",
+        "model": "아우디 R8",
+        "status": "official-baseline",
+        "firstSeenAt": "2026-12-29T12:04:39.607Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "SSR",
           "차량 등급 SSR"
@@ -2120,7 +2190,7 @@
         "model": "테슬라 로드스터",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-25T01:36:37.673Z",
-        "lastSeenAt": "2026-12-28T17:44:40.693Z",
+        "lastSeenAt": "2026-12-29T12:04:41.182Z",
         "gradeEvidence": [
           "SSR",
           "차량 등급 SSR"
@@ -2131,7 +2201,7 @@
         "model": "페라리 458 이탈리아",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-21T02:10:21.108Z",
-        "lastSeenAt": "2026-12-28T17:44:36.052Z",
+        "lastSeenAt": "2026-12-29T12:04:36.510Z",
         "gradeEvidence": [
           "SSR",
           "차량 등급 SSR"
@@ -2142,7 +2212,7 @@
         "model": "페라리 루체",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-25T01:36:31.868Z",
-        "lastSeenAt": "2026-12-28T17:44:34.489Z",
+        "lastSeenAt": "2026-12-29T12:04:35.110Z",
         "gradeEvidence": [
           "SSR",
           "차량 등급 SSR"
@@ -2153,7 +2223,7 @@
         "model": "포르쉐 911",
         "status": "official-baseline",
         "firstSeenAt": "2026-12-27T00:19:06.053Z",
-        "lastSeenAt": "2026-12-28T17:44:39.135Z",
+        "lastSeenAt": "2026-12-29T12:04:39.607Z",
         "gradeEvidence": [
           "SSR",
           "차량 등급 SSR"
