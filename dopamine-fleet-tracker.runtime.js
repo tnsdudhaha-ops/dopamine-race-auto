@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.13';
+  const VERSION = '1.0.14';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'GTR':'구레긔','○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -381,6 +381,27 @@
     const eligible=groups.reduce((n,g)=>n+g.quantity,0),rankable=groups.filter(g=>g.status==='collected').length;
     return {optionStatus:eligible===rankable?'collected':rankable?'partial':'unconfirmed',optionEligibleCount:eligible,optionGroups:groups};
   }
+  // The generic locator intentionally requires an on-screen heading. After the
+  // quantity scan the modal may be scrolled to its end, hiding its heading.
+  // Verify ownership within the SAME connected modal instead, without the viewport filter.
+  function optionGarageOwner(p) {
+    if(!p?.isConnected||!p.getClientRects().length)return null;
+    const found=new Set();
+    for(const el of p.querySelectorAll('h1,h2,h3,h4,h5,header,div,span,strong,b,p')){
+      if(!el.getClientRects().length)continue;
+      const t=String(el.textContent||'').replace(/[\u200b-\u200d\ufeff\s]/g,'');
+      const m=t.match(/^(.{1,24})의차고$/);
+      if(!m)continue;
+      const name=who(m[1]);
+      if(USERS.includes(name))found.add(name);
+    }
+    return found.size===1?[...found][0]:null;
+  }
+  function optionOwnerVerified(p,d,owner){
+    if(!p?.isConnected||!d?.isConnected||!p.contains(d)||optionGarageOwner(p)!==owner)return false;
+    const visibleOwner=currentGarageOwner();
+    return !visibleOwner||visibleOwner===owner;
+  }
   async function collectGarageOptions(p,cars,owner) {
     const summaryRe=/최고\s*★\s*([1-5])\s*[·•]?\s*(\d+)\s*대/;
     const targets=new Map(cars.filter(optionEligible).map(v=>[vehicleIdentity(v),v]));
@@ -405,11 +426,11 @@
       if(details.length!==1){v.optionStatus='ambiguous-card';continue;}
       const d=details[0],wasOpen=d.open;
       try{
-        if(!p.isConnected||!d.isConnected||currentGarageOwner()!==owner){v.optionStatus='owner-changed';continue;}
+        if(!optionOwnerVerified(p,d,owner)){v.optionStatus='owner-changed';continue;}
         // Only expand the verified native details element, never an info or trade button.
         d.open=true;
         await pause(60);
-        if(!p.isConnected||!d.isConnected||currentGarageOwner()!==owner){v.optionStatus='owner-changed';continue;}
+        if(!optionOwnerVerified(p,d,owner)){v.optionStatus='owner-changed';continue;}
         Object.assign(v,readOptionDetail(d,v));
       }catch(_){v.optionStatus='detail-read-error';}
       finally{if(d.isConnected)d.open=wasOpen;}

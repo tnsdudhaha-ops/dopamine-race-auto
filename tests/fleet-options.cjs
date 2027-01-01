@@ -3,12 +3,17 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const source=fs.readFileSync(path.join(__dirname,'../dopamine-fleet-tracker.runtime.js'),'utf8');
 const slice=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b));
 const root={contains:()=>false},clean=s=>String(s||'').replace(/\s+/g,' ').trim();
-const api=new Function('root','clean','currentGarageOwner','pause',slice('function readStar5Ers','let collecting')+';return {parseGarage,collectGarageOptions,readOptionDetail,readOptionRow,buildOptionRankings,optionRankingText};')(root,clean,()=>owner,async()=>{});
+const USERS=['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
+const who=s=>({GTR:'구레긔',참돔:'ㅇ샘',킹황:'영감',갱서:'톩끼','핔홀':'피콜로'}[s]||s);
+let visibleOwner=null;
+const api=new Function('root','clean','currentGarageOwner','pause','USERS','who',slice('function readStar5Ers','let collecting')+';return {parseGarage,collectGarageOptions,readOptionDetail,readOptionRow,buildOptionRankings,optionRankingText};')(root,clean,()=>visibleOwner,async()=>{},USERS,who);
 let owner='ㅇ발';
 class El {
  constructor(tag,text='',children=[],attrs={}){this.tagName=tag.toUpperCase();this._text=text;this.children=children;this.attrs=attrs;this.parentElement=null;this.isConnected=true;this.open=false;this.classList={contains:k=>(attrs.class||'').split(' ').includes(k)};children.forEach(c=>c.parentElement=this);}
  get innerText(){return [this._text,...this.children.map(c=>c.innerText)].filter(Boolean).join('\n');}
  get textContent(){return this.innerText;}
+ getClientRects(){return this.isConnected&&!this.hidden?[{}]:[];}
+ contains(n){return n===this||this.children.some(c=>c.contains(n));}
  getAttribute(n){return this.attrs[n]??null;}
  querySelectorAll(selector){const nodes=this.children.flatMap(c=>[c,...c.querySelectorAll('*')]);if(selector==='*')return nodes;
  return nodes.filter(n=>selector.split(',').some(s=>{s=s.trim();if(s.startsWith('['))return n.getAttribute(s.slice(1,-1))!=null;
@@ -27,7 +32,7 @@ function card(grade,model,stars,qty,breakdown,rows){
  const summary=el('summary','',[span(grade),...model.split(' ').map((x,i,a)=>i===0?span(x):i===1?span(a.slice(1).join(' ')):null).filter(Boolean),span('최고 ★'+stars+' · '+qty+'대'),...(breakdown?[span(breakdown)]:[])],{'data-grade':grade});
  return el('details','',[summary,el('div','',rows,{class:'visit-car-detail'})],{class:'visit-car'});
 }
-const panel=(cards,total)=>el('div','보유차량 · '+total+'대',cards);
+const panel=(cards,total,title=owner)=>el('div','보유차량 · '+total+'대',[el('h3',title+'의 차고'),...cards]);
 const v=(grade,model,stars,qty=1,breakdown=[])=>({grade,model,stars,qty,breakdown});
 const a=(i,ii,g,n='시퀀셜기어',types=['코너속도','최고속도'])=>[aero('I',types[0],i),...(ii===null?[]:[aero('II',types[1],ii)]),...(g===null?[]:[gear(n,g)])];
 (async()=>{
@@ -88,11 +93,20 @@ const a=(i,ii,g,n='시퀀셜기어',types=['코너속도','최고속도'])=>[aer
  const groupRank=api.buildOptionRankings([{user:'test',vehicles:[{...mixed,...groupData,maxStars:5}]}]);assert.equal(groupRank.rankedCount,1);assert.equal(groupRank.unranked[0].quantity,2);
  assert.equal(api.buildOptionRankings([{user:'test',vehicles:[{...sample,maxStars:5}]}]).rankedCount,0);
  assert.equal(api.buildOptionRankings([{user:'test',vehicles:[v('SR','캐터필러 불도저',5)]}]).expectedCount,0);
- owner='test';
+ owner='ㅇ발';
  const car1=v('SR','테스트 A',5),car2=v('SR','테스트 B',5);
  const match=card('SR',car1.model,5,1,'',[row(5,1,a(.5,.6,.7))]);
  await api.collectGarageOptions(panel([match],1),[car1,car2],owner);assert.equal(car1.optionStatus,'collected');assert.equal(car2.optionStatus,'not-visible');
- await api.collectGarageOptions(panel([match],1),[car1],'other');assert.equal(car1.optionStatus,'owner-changed');
+ await api.collectGarageOptions(panel([match],1),[car1],'영감');assert.equal(car1.optionStatus,'owner-changed');
+ // Real regression: generic viewport-only lookup returns null after scrolling,
+ // but the connected modal heading still identifies the correct owner.
+ assert.equal(visibleOwner,null);
+ await api.collectGarageOptions(panel([match],1),[car1],owner);assert.equal(car1.optionStatus,'collected');
+ visibleOwner='영감';await api.collectGarageOptions(panel([match],1),[car1],owner);assert.equal(car1.optionStatus,'owner-changed');visibleOwner=null;
+ await api.collectGarageOptions(panel([match],1,'영감'),[car1],owner);assert.equal(car1.optionStatus,'owner-changed');
+ const hiddenPanel=panel([match],1);hiddenPanel.hidden=true;await api.collectGarageOptions(hiddenPanel,[car1],owner);assert.equal(car1.optionStatus,'owner-changed');
+ const aliasPanel=panel([match],1,'킹황');await api.collectGarageOptions(aliasPanel,[car1],'영감');assert.equal(car1.optionStatus,'collected');
+ console.log('Offscreen heading regression, scoped owner, alias, hidden modal and visible other owner passed');
  assert.ok(!match.open);
  console.log('Missing, duplicates, conflicts, mixed stars, multi-car ambiguity, bounds, owner and heavy exclusions passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});
