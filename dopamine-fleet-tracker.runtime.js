@@ -1,7 +1,7 @@
 // Dopamine Fleet Tracker runtime — Vehicle Analyzer Release 1.0 (bootstrap compatibility marker)
 (function () {
   'use strict';
-  const VERSION = '1.0.12';
+  const VERSION = '1.0.13';
   const KEY = 'dopamine-fleet-tracker-v1';
   const USERS = ['ㅇ발','구레긔','피콜로','ㅇ샘','영감','톩끼'];
   const ALIASES = {'GTR':'구레긔','○발':'ㅇ발','◯발':'ㅇ발','〇발':'ㅇ발','그레이트':'구레긔','픸홀':'피콜로','픽홀':'피콜로','핔홀':'피콜로','핗홀':'피콜로','픽홀':'피콜로','콜로':'피콜로','참돔':'ㅇ샘','킹황':'영감','갱서':'톩끼'};
@@ -321,6 +321,129 @@
     for(const v of items) map.set(vehicleIdentity(v),v);
     return [...map.values()];
   }
+  // Actual unlocked options, read only from the native participant garage details.
+  // Never infer values from summary icons, probability popups or catalog maxima.
+  function optionEligible(v) {
+    return ['SR','SSR'].includes(v.grade)&&Number(v.stars??v.maxStars)>=3&&!/굴삭기|불도저|덤프/.test(v.model);
+  }
+  function optionExpected(v) {
+    const qty=Number(v.qty??v.quantity),stars=Number(v.stars??v.maxStars),b=v.breakdown??v.starBreakdown;
+    if(qty===1)return 1;
+    if(Array.isArray(b)&&b.length&&b.reduce((n,x)=>n+Number(x.qty),0)===qty)
+      return b.filter(x=>x.stars>=3).reduce((n,x)=>n+Number(x.qty),0);
+    return null;
+  }
+  function readOptionRow(row,grade,stars,quantity) {
+    const slots={aeroI:null,aeroII:null,gear:null},issues=[],evidence=[];
+    const max=grade==='SSR'?20:15;
+    for(const e of row.querySelectorAll('.sprint-option-details .aero-card')){
+      const field=sel=>canonicalText(e.querySelector(sel)?.innerText||'');
+      const name=field('.aero-card-name'),effect=field('.ability-effect'),value=field('.aero-card-value');
+      const label=canonicalText(e.getAttribute('aria-label'));
+      const slot=/^액티브\s*에어로\s*I$/i.test(name)?'aeroI':/^액티브\s*에어로\s*II$/i.test(name)?'aeroII':
+        name&&effect==='가속도'?'gear':null;
+      const m=value.match(/^\+\s*(\d+(?:\.\d)?)\s*%$/);
+      const ticks=m?Math.round(Number(m[1])*10):null;
+      const expected=slot==='aeroI'?stars>=3:slot==='aeroII'?stars>=4:slot==='gear'?stars===5:false;
+      const valid=expected&&ticks!==null&&ticks>=5&&ticks<=(slot==='gear'?10:max)&&
+        (slot==='gear'?effect==='가속도':['최고속도','코너속도'].includes(effect))&&
+        (!label||label===canonicalText(name+' '+effect+' '+value));
+      evidence.push({name,effect,value,label});
+      if(!valid||slots[slot]){issues.push(!valid?'invalid-option':'duplicate-slot');continue;}
+      slots[slot]={name,effect,percent:ticks/10};
+    }
+    const required=['aeroI',...(stars>=4?['aeroII']:[]),...(stars===5?['gear']:[])];
+    const complete=required.every(k=>slots[k]!==null)&&!issues.length;
+    // A collapsed grouping of multiple physical cars is not evidence that
+    // each has the same individual roll. Preserve the displayed row, but do not rank it.
+    const status=issues.length?'ambiguous':!complete?'incomplete':quantity!==1?'grouped-unverified':'collected';
+    return {stars,quantity,slots,status,totalPercent:status==='collected'?required.reduce((n,k)=>n+Math.round(slots[k].percent*10),0)/10:null,evidence,issues};
+  }
+  function readOptionDetail(detail,v) {
+    const content=[...detail.children].find(x=>x.classList?.contains('visit-car-detail'));
+    const rows=content?[...content.children].filter(x=>x.tagName==='DIV'):[];
+    const counts=new Map(),groups=[];
+    let invalid=!rows.length;
+    for(const row of rows){
+      const header=row.querySelector('p')?.innerText||'';
+      // Native per-vehicle/group heading: ★5 · 8 (vehicle RP) · 1대.
+      const m=canonicalText(header).match(/^★\s*([1-5])\s*[·•]\s*\d+\s*[·•]\s*(\d+)\s*대(?:\s|$)/);
+      if(!m||Number(m[2])<1){invalid=true;continue;}
+      const stars=Number(m[1]),quantity=Number(m[2]);
+      counts.set(stars,(counts.get(stars)||0)+quantity);
+      if(stars>=3)groups.push(readOptionRow(row,v.grade,stars,quantity));
+    }
+    const total=[...counts.values()].reduce((a,b)=>a+b,0);
+    const expected=v.breakdown||[];
+    if(total!==v.qty||Math.max(0,...counts.keys())!==v.stars||
+       (expected.length&&(expected.length!==counts.size||expected.some(b=>counts.get(b.stars)!==b.qty))))invalid=true;
+    if(invalid)return {optionStatus:'detail-count-mismatch',optionEligibleCount:optionExpected(v),optionGroups:[]};
+    const eligible=groups.reduce((n,g)=>n+g.quantity,0),rankable=groups.filter(g=>g.status==='collected').length;
+    return {optionStatus:eligible===rankable?'collected':rankable?'partial':'unconfirmed',optionEligibleCount:eligible,optionGroups:groups};
+  }
+  async function collectGarageOptions(p,cars,owner) {
+    const summaryRe=/최고\s*★\s*([1-5])\s*[·•]?\s*(\d+)\s*대/;
+    const targets=new Map(cars.filter(optionEligible).map(v=>[vehicleIdentity(v),v]));
+    for(const v of targets.values())Object.assign(v,{optionStatus:'not-visible',optionEligibleCount:optionExpected(v),optionGroups:[]});
+    if(!targets.size)return;
+    const matches=new Map();
+    for(const d of p.querySelectorAll('details.visit-car')){
+      if(d.tagName!=='DETAILS')continue;
+      const summary=[...d.children].find(x=>x.tagName==='SUMMARY');
+      if(!summary)continue;
+      const h=cardHeader(summary,summaryRe);
+      if(!h||h.conflict)continue;
+      const stars=Number(h.summary[1]),qty=Number(h.summary[2]);
+      const key=vehicleIdentity({grade:h.grade,model:h.model,stars,variant:h.variant});
+      const v=targets.get(key);
+      if(!v||qty!==v.qty)continue;
+      if(!matches.has(key))matches.set(key,[]);
+      matches.get(key).push(d);
+    }
+    for(const [key,details] of matches){
+      const v=targets.get(key);
+      if(details.length!==1){v.optionStatus='ambiguous-card';continue;}
+      const d=details[0],wasOpen=d.open;
+      try{
+        if(!p.isConnected||!d.isConnected||currentGarageOwner()!==owner){v.optionStatus='owner-changed';continue;}
+        // Only expand the verified native details element, never an info or trade button.
+        d.open=true;
+        await pause(60);
+        if(!p.isConnected||!d.isConnected||currentGarageOwner()!==owner){v.optionStatus='owner-changed';continue;}
+        Object.assign(v,readOptionDetail(d,v));
+      }catch(_){v.optionStatus='detail-read-error';}
+      finally{if(d.isConnected)d.open=wasOpen;}
+    }
+  }
+  function buildOptionRankings(participants) {
+    const rows=[],unranked=[];
+    let expectedCount=0,unknownCountGroups=0;
+    for(const p of participants)for(const v of p.vehicles||[]){
+      if(!optionEligible(v))continue;
+      const count=v.optionEligibleCount??optionExpected(v);
+      if(count===null)unknownCountGroups++;else expectedCount+=count;
+      let confirmed=0;
+      const groups=Array.isArray(v.optionGroups)?v.optionGroups:[];
+      for(const [i,g] of groups.entries()){
+        if(g.status!=='collected'||g.quantity!==1||!Number.isFinite(g.totalPercent))continue;
+        rows.push({user:p.user,grade:v.grade,model:v.model,variant:v.variant||null,stars:g.stars,row:i+1,
+          updatedAt:p.updatedAt,slots:g.slots,totalPercent:g.totalPercent});
+        confirmed++;
+      }
+      if(count===null||confirmed<count)unranked.push({user:p.user,grade:v.grade,model:v.model,maxStars:v.maxStars,
+        quantity:count===null?null:count-confirmed,status:v.optionStatus||'not-collected'});
+    }
+    const rank=list=>list.slice().sort((a,b)=>b.totalPercent-a.totalPercent||a.user.localeCompare(b.user)||a.model.localeCompare(b.model)||a.row-b.row)
+      .map((r,i,all)=>({...r,rank:i&&all[i-1].totalPercent===r.totalPercent?all.findIndex(x=>x.totalPercent===r.totalPercent)+1:i+1}));
+    return {schema:'dopamine-race-option-rankings-v1',unit:'percentage-points',expectedCount,unknownCountGroups,rankedCount:rows.length,
+      overall:rank(rows),byGradeStars:Object.fromEntries(['SR','SSR'].flatMap(grade=>[3,4,5].map(stars=>[grade+'-'+stars,rank(rows.filter(r=>r.grade===grade&&r.stars===stars))]))),unranked};
+  }
+  function optionRankingText(r) {
+    const sections=Object.entries(r.byGradeStars).filter(([,rows])=>rows.length).map(([key,rows])=>
+      key+' '+rows.map(x=>x.rank+'위 '+x.user+' '+x.model+' '+x.totalPercent.toFixed(1)+'%').join(' / '));
+    return '옵션 '+r.rankedCount+'/'+r.expectedCount+'대'+(r.unknownCountGroups?' · 대상 수량 미확정 '+r.unknownCountGroups+'종':'')+
+      (sections.length?' · '+sections.join(' | '):' · 순위 없음')+(r.unranked.length?' · 미확인 '+r.unranked.length+'종':'');
+  }
   function differences(a,b) {
     const x = new Map(a.map(v=>[vehicleIdentity(v),v.qty]));
     const y = new Map(b.map(v=>[vehicleIdentity(v),v.qty]));
@@ -394,6 +517,8 @@
       if (expected===null) {lastCaptureFailure='보유 수량 미확인'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
       if (!cars.length && expected!==0) {lastCaptureFailure='차량 카드 0건 인식'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
       if (total!==expected) {lastCaptureFailure='수량 불일치: 게임 '+expected+'대 / 인식 '+total+'대'+rejectionHint;if(!silent)note(lastCaptureFailure);return false;}
+      // Quantity verification remains the gate. Option collection is supplementary.
+      try{await collectGarageOptions(p,cars,actual);}catch(_){}
       const prev = db.garages[actual]?.vehicles || [];
       const changes = differences(prev,cars);
       const at = date();
@@ -470,7 +595,7 @@
   const GH_FILE_API='https://api.github.com/repos/tnsdudhaha-ops/dopamine-race-auto/contents/data/latest-garages.json';
   function aiGaragePayload(){
     const generatedAt=date();
-    return {schema:'dopamine-race-garages-ai-v1',generatedAt,generatedAtKst:toKst(generatedAt),timeZone:'Asia/Seoul',
+    const payload={schema:'dopamine-race-garages-ai-v1',generatedAt,generatedAtKst:toKst(generatedAt),timeZone:'Asia/Seoul',
       source:'도파민레이스 차량 추적기',trackerVersion:VERSION,
       participants:USERS.map(user=>{
         const g=db.garages[user];
@@ -480,11 +605,13 @@
           star5Count:v.star5Count??(v.stars===5?(v.qty===1?1:null):0),
           ersBonuses:Array.isArray(v.ersBonuses)?v.ersBonuses:[],
           ersStatus:v.ersStatus||(v.stars===5?'not-collected':'not-applicable'),
-          ersEvidence:Array.isArray(v.ersEvidence)?v.ersEvidence:[]
+          ersEvidence:Array.isArray(v.ersEvidence)?v.ersEvidence:[],
+          ...(optionEligible(v)?{optionStatus:v.optionStatus||'not-collected',optionEligibleCount:v.optionEligibleCount??optionExpected(v),optionGroups:v.optionGroups||[]}: {})
         }));
         return {user,updatedAt:g?.updatedAt||null,updatedAtKst:toKst(g?.updatedAt),modelCount:vehicles.length,
           vehicleCount:vehicles.reduce((n,v)=>n+v.quantity,0),vehicles};
       })};
+    payload.optionRankings=buildOptionRankings(payload.participants);return payload;
   }
   function base64Utf8(s){
     const bytes=new TextEncoder().encode(s);
@@ -554,7 +681,7 @@
       const knownStar5=vehicles.reduce((n,v)=>n+(v.star5Count??(v.maxStars===5?1:0)),0);
       const captured=vehicles.reduce((n,v)=>n+v.ersBonuses.filter(Number.isInteger).length,0);
       const unknownStar5=vehicles.some(v=>v.maxStars===5&&v.star5Count===null);
-      note('GitHub 자동 업로드 성공 · '+toKst(payload.generatedAt)+' · 총 '+payload.participants.reduce((n,p)=>n+p.vehicleCount,0)+'대 · 신규 관측 도감 '+payload.vehicleCatalog.newCount+'종 (누적 '+payload.vehicleCatalog.observedOnlyCount+'종) · ERS '+captured+'/'+knownStar5+'대'+(unknownStar5?' (★5 수량 일부 미확정)':'')+(captured<knownStar5||unknownStar5?' · ERS 미확인 있음':'')+(pendingQuotaSave?' · ⚠ 로컬 저장공간 초과: GitHub 업로드 완료, 브라우저 저장 보류':''));
+      note('GitHub 자동 업로드 성공 · '+toKst(payload.generatedAt)+' · 총 '+payload.participants.reduce((n,p)=>n+p.vehicleCount,0)+'대 · 신규 관측 도감 '+payload.vehicleCatalog.newCount+'종 (누적 '+payload.vehicleCatalog.observedOnlyCount+'종) · ERS '+captured+'/'+knownStar5+'대'+(unknownStar5?' (★5 수량 일부 미확정)':'')+(captured<knownStar5||unknownStar5?' · ERS 미확인 있음':'')+(pendingQuotaSave?' · ⚠ 로컬 저장공간 초과: GitHub 업로드 완료, 브라우저 저장 보류':'')+' | '+optionRankingText(payload.optionRankings));
       return true;
     }catch(e){
       const err=String(e?.message||e);
@@ -1680,7 +1807,7 @@ async function refreshAuction(){
     root.style.setProperty('width','min(230px, calc(100vw - 16px))','important');
     const busy=fleetRefreshing||collecting||auctionBusy;
     const status=String(message||'');
-    const shortStatus=status.includes('GitHub 자동 업로드 성공')?'업로드 완료 ✓':
+    const shortStatus=status.includes('GitHub 자동 업로드 성공')?'업로드 완료 ✓ · '+(status.split(' | 옵션 ')[1]?'옵션 '+status.split(' | 옵션 ')[1]:''):
       status.includes('업로드 중')?'GitHub 업로드 중…':
       status.includes('전체 차고 갱신')?status.match(/전체 차고 갱신 \d+\/6[^:]*/)?.[0]||'차고 수집 중…':
       status.includes('오류')||status.includes('실패')||status.includes('보류')||status.includes('미등록')?status:'';
